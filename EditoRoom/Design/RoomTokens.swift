@@ -2,7 +2,6 @@
 import SwiftUI
 import UIKit
 
-
 /// 색 토큰. 라이트·다크를 시스템 설정에 맞춰 자동으로 바꿔요.
 enum RoomColor {
     /// App background behind lists, toolbars and screens: pure white.
@@ -65,7 +64,6 @@ struct RoomTextStyle {
     var font: Font { .custom(fontName, size: size, relativeTo: relativeTo) }
     /// SwiftUI는 줄 높이를 직접 받지 않아서, 글꼴 기본 줄 간격(약 1.2배)과의 차이를 lineSpacing으로 보정해요.
     var lineSpacing: CGFloat { max(0, lineHeight - size * 1.2) }
-
     // UI
     static let display = RoomTextStyle(fontName: "Pretendard-Bold", size: 28, lineHeight: 34, relativeTo: .title)
     static let title = RoomTextStyle(fontName: "Pretendard-SemiBold", size: 18, lineHeight: 24, relativeTo: .headline)
