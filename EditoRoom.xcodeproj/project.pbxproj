@@ -1,0 +1,463 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		ED0000000000000000000101 /* Runestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000000201 /* Runestone */; };
+		ED0000000000000000000102 /* Markdown in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000000202 /* Markdown */; };
+		ED0000000000000000000103 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000000203 /* GoogleMobileAds */; };
+		ED0000000000000000000104 /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000000204 /* GoogleUserMessagingPlatform */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		ED0000000000000000000301 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = ED0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = ED0000000000000000000011;
+			remoteInfo = EditoRoom;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		ED0000000000000000000021 /* EditoRoom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EditoRoom.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ED0000000000000000000022 /* EditoRoomTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EditoRoomTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		ED0000000000000000000023 /* EditoRoom.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = EditoRoom.storekit; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		ED0000000000000000000041 /* Exceptions for "EditoRoom" folder in "EditoRoom" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = ED0000000000000000000011 /* EditoRoom */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		ED0000000000000000000031 /* EditoRoom */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				ED0000000000000000000041 /* Exceptions for "EditoRoom" folder in "EditoRoom" target */,
+			);
+			path = EditoRoom;
+			sourceTree = "<group>";
+		};
+		ED0000000000000000000032 /* EditoRoomTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = EditoRoomTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		ED0000000000000000000051 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ED0000000000000000000101 /* Runestone in Frameworks */,
+				ED0000000000000000000102 /* Markdown in Frameworks */,
+				ED0000000000000000000103 /* GoogleMobileAds in Frameworks */,
+				ED0000000000000000000104 /* GoogleUserMessagingPlatform in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ED0000000000000000000052 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		ED0000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				ED0000000000000000000023 /* EditoRoom.storekit */,
+				ED0000000000000000000031 /* EditoRoom */,
+				ED0000000000000000000032 /* EditoRoomTests */,
+				ED0000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		ED0000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				ED0000000000000000000021 /* EditoRoom.app */,
+				ED0000000000000000000022 /* EditoRoomTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		ED0000000000000000000011 /* EditoRoom */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ED0000000000000000000061 /* Build configuration list for PBXNativeTarget "EditoRoom" */;
+			buildPhases = (
+				ED0000000000000000000071 /* Sources */,
+				ED0000000000000000000051 /* Frameworks */,
+				ED0000000000000000000081 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				ED0000000000000000000031 /* EditoRoom */,
+			);
+			name = EditoRoom;
+			packageProductDependencies = (
+				ED0000000000000000000201 /* Runestone */,
+				ED0000000000000000000202 /* Markdown */,
+				ED0000000000000000000203 /* GoogleMobileAds */,
+				ED0000000000000000000204 /* GoogleUserMessagingPlatform */,
+			);
+			productName = EditoRoom;
+			productReference = ED0000000000000000000021 /* EditoRoom.app */;
+			productType = "com.apple.product-type.application";
+		};
+		ED0000000000000000000012 /* EditoRoomTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ED0000000000000000000062 /* Build configuration list for PBXNativeTarget "EditoRoomTests" */;
+			buildPhases = (
+				ED0000000000000000000072 /* Sources */,
+				ED0000000000000000000052 /* Frameworks */,
+				ED0000000000000000000082 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				ED0000000000000000000311 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				ED0000000000000000000032 /* EditoRoomTests */,
+			);
+			name = EditoRoomTests;
+			packageProductDependencies = (
+			);
+			productName = EditoRoomTests;
+			productReference = ED0000000000000000000022 /* EditoRoomTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		ED0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					ED0000000000000000000011 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					ED0000000000000000000012 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = ED0000000000000000000011;
+					};
+				};
+			};
+			buildConfigurationList = ED0000000000000000000063 /* Build configuration list for PBXProject "EditoRoom" */;
+			developmentRegion = ko;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ko,
+				en,
+				Base,
+			);
+			mainGroup = ED0000000000000000000002;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				ED0000000000000000000211 /* XCRemoteSwiftPackageReference "Runestone" */,
+				ED0000000000000000000212 /* XCRemoteSwiftPackageReference "swift-markdown" */,
+				ED0000000000000000000213 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+				ED0000000000000000000214 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = ED0000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				ED0000000000000000000011 /* EditoRoom */,
+				ED0000000000000000000012 /* EditoRoomTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		ED0000000000000000000081 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ED0000000000000000000082 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		ED0000000000000000000071 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ED0000000000000000000072 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		ED0000000000000000000311 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = ED0000000000000000000011 /* EditoRoom */;
+			targetProxy = ED0000000000000000000301 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		ED0000000000000000000091 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		ED0000000000000000000092 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		ED0000000000000000000093 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = EditoRoom/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = editoroom;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.0.1;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = app.editoroom;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		ED0000000000000000000094 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = EditoRoom/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = editoroom;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.0.1;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = app.editoroom;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		ED0000000000000000000095 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = app.editoroom.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EditoRoom.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/EditoRoom";
+			};
+			name = Debug;
+		};
+		ED0000000000000000000096 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = app.editoroom.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EditoRoom.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/EditoRoom";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		ED0000000000000000000061 /* Build configuration list for PBXNativeTarget "EditoRoom" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED0000000000000000000093 /* Debug */,
+				ED0000000000000000000094 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		ED0000000000000000000062 /* Build configuration list for PBXNativeTarget "EditoRoomTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED0000000000000000000095 /* Debug */,
+				ED0000000000000000000096 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		ED0000000000000000000063 /* Build configuration list for PBXProject "EditoRoom" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED0000000000000000000091 /* Debug */,
+				ED0000000000000000000092 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		ED0000000000000000000211 /* XCRemoteSwiftPackageReference "Runestone" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/simonbs/Runestone";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.5.2;
+			};
+		};
+		ED0000000000000000000212 /* XCRemoteSwiftPackageReference "swift-markdown" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/swiftlang/swift-markdown";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.9.0;
+			};
+		};
+		ED0000000000000000000213 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.13.0;
+			};
+		};
+		ED0000000000000000000214 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-user-messaging-platform";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		ED0000000000000000000201 /* Runestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000211 /* XCRemoteSwiftPackageReference "Runestone" */;
+			productName = Runestone;
+		};
+		ED0000000000000000000202 /* Markdown */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000212 /* XCRemoteSwiftPackageReference "swift-markdown" */;
+			productName = Markdown;
+		};
+		ED0000000000000000000203 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000213 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+		ED0000000000000000000204 /* GoogleUserMessagingPlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000214 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */;
+			productName = GoogleUserMessagingPlatform;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = ED0000000000000000000001 /* Project object */;
+}

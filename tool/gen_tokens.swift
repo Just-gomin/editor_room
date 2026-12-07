@@ -143,7 +143,7 @@ func lengths(_ key: String, _ typeName: String, strip: String, doc: String) {
     }
     out += "}\n\n"
 }
-lengths("spacing", "RoomSpace", strip: "space-", doc: "간격")
+lengths("spacing", "RoomSpace", strip: "", doc: "간격")
 lengths("radius", "RoomRadius", strip: "radius-", doc: "모서리 반경")
 lengths("stroke", "RoomStroke", strip: "line-", doc: "선 굵기 (모두 짝수)")
 

@@ -87,15 +87,15 @@ extension View {
 /// 간격
 enum RoomSpace {
     /// Icon-to-label gap, chip padding.
-    static let 1: CGFloat = 4
+    static let space1: CGFloat = 4
     /// Gaps inside toolbars and rows.
-    static let 2: CGFloat = 8
+    static let space2: CGFloat = 8
     /// Row padding, gaps between groups.
-    static let 3: CGFloat = 12
+    static let space3: CGFloat = 12
     /// Screen side margin on phones, pane padding.
-    static let 4: CGFloat = 16
+    static let space4: CGFloat = 16
     /// Document page padding.
-    static let 6: CGFloat = 24
+    static let space6: CGFloat = 24
 }
 
 /// 모서리 반경
