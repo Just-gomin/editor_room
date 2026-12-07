@@ -67,4 +67,4 @@ test/                   단위·위젯·골든 테스트, design_rules_test.dart
 
 ## 현재 단계
 
-0단계: 기술 검증 앱. docs/PLAN.md '기술 검증' 체크리스트 6개를 Android·iOS 실기기에서 확인한다.
+0단계: 기술 검증 앱. docs/PLAN.md '기술 검증' 체크리스트 6개를 iOS 실기기와 Android 에뮬레이터에서 확인한다. Android 실기기 성능 확인(2·3·4번)은 7단계 전으로 미룬다.
