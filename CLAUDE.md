@@ -20,6 +20,7 @@ swift tool/gen_tokens.swift                     # design/tokens.json → EditoRo
 xcodebuild -scheme EditoRoom -destination 'platform=iOS Simulator,name=iPhone 16' build
 xcodebuild -scheme EditoRoom -destination 'platform=iOS Simulator,name=iPhone 16' test
 swift test --package-path EditoRoomCore         # UI 없는 로직 테스트
+./tool/check_design.sh                          # 디자인 규칙(hex 색, 글자 크기, 선 굵기)
 swiftformat . && swiftlint                      # 설치돼 있으면
 ```
 
@@ -81,4 +82,9 @@ docs/PLAN.md               개발 계획서
 
 ## 현재 단계
 
-1단계: 뼈대. Xcode 프로젝트 정리, EditoRoomCore 패키지, 토큰 생성기 연결, 글꼴 등록, 라이트·다크, iPhone/iPad 레이아웃 셸, String Catalog(한·영), CI 빌드. 0단계 검증 화면(EditoRoom/Spike/)은 이 단계에서 지운다.
+1~8단계(v0.2: 보기·편집·HTML·iPad 레이아웃)를 구현했고 실기기 확인을 기다려요. 다음은 9단계 영상 재생(지금은 AVKit 기본 재생만 있어요).
+
+- DEBUG 빌드는 처음 실행할 때 `Documents/Samples`에 샘플 파일(md·html·py·json·png)을 만들고 최근 목록에 폴더를 올려요(`App/DebugSamples.swift`). 출시 빌드에는 들어가지 않아요.
+- `UIFileSharingEnabled`를 켜서 파일 앱의 '나의 iPhone'에서 앱 폴더가 보여요.
+- 디자인 규칙 검사: `./tool/check_design.sh` (CI에서도 돌아요)
+- 문구를 추가하면 빌드 뒤 `EditoRoom/Resources/Localizable.xcstrings`에 영어를 채워요.

@@ -8,9 +8,27 @@
 
 /* Begin PBXBuildFile section */
 		ED0000000000000000000101 /* Runestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000000201 /* Runestone */; };
-		ED0000000000000000000102 /* Markdown in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000000202 /* Markdown */; };
-		ED0000000000000000000103 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000000203 /* GoogleMobileAds */; };
-		ED0000000000000000000104 /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000000204 /* GoogleUserMessagingPlatform */; };
+		ED0000000000000000000105 /* EditoRoomCore in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000000205 /* EditoRoomCore */; };
+		ED0000000000000000001000 /* TreeSitterSwiftRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002000 /* TreeSitterSwiftRunestone */; };
+		ED0000000000000000001001 /* TreeSitterJavaScriptRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002001 /* TreeSitterJavaScriptRunestone */; };
+		ED0000000000000000001002 /* TreeSitterTypeScriptRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002002 /* TreeSitterTypeScriptRunestone */; };
+		ED0000000000000000001003 /* TreeSitterPythonRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002003 /* TreeSitterPythonRunestone */; };
+		ED0000000000000000001004 /* TreeSitterJSONRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002004 /* TreeSitterJSONRunestone */; };
+		ED0000000000000000001005 /* TreeSitterCSSRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002005 /* TreeSitterCSSRunestone */; };
+		ED0000000000000000001006 /* TreeSitterHTMLRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002006 /* TreeSitterHTMLRunestone */; };
+		ED0000000000000000001007 /* TreeSitterGoRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002007 /* TreeSitterGoRunestone */; };
+		ED0000000000000000001008 /* TreeSitterRustRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002008 /* TreeSitterRustRunestone */; };
+		ED0000000000000000001009 /* TreeSitterJavaRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002009 /* TreeSitterJavaRunestone */; };
+		ED0000000000000000001010 /* TreeSitterCRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002010 /* TreeSitterCRunestone */; };
+		ED0000000000000000001011 /* TreeSitterCPPRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002011 /* TreeSitterCPPRunestone */; };
+		ED0000000000000000001012 /* TreeSitterCSharpRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002012 /* TreeSitterCSharpRunestone */; };
+		ED0000000000000000001013 /* TreeSitterYAMLRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002013 /* TreeSitterYAMLRunestone */; };
+		ED0000000000000000001014 /* TreeSitterTOMLRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002014 /* TreeSitterTOMLRunestone */; };
+		ED0000000000000000001015 /* TreeSitterBashRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002015 /* TreeSitterBashRunestone */; };
+		ED0000000000000000001016 /* TreeSitterRubyRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002016 /* TreeSitterRubyRunestone */; };
+		ED0000000000000000001017 /* TreeSitterPHPRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002017 /* TreeSitterPHPRunestone */; };
+		ED0000000000000000001018 /* TreeSitterMarkdownRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002018 /* TreeSitterMarkdownRunestone */; };
+		ED0000000000000000001019 /* TreeSitterMarkdownInlineRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002019 /* TreeSitterMarkdownInlineRunestone */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -26,7 +44,6 @@
 /* Begin PBXFileReference section */
 		ED0000000000000000000021 /* EditoRoom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EditoRoom.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED0000000000000000000022 /* EditoRoomTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EditoRoomTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		ED0000000000000000000023 /* EditoRoom.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = EditoRoom.storekit; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -61,9 +78,27 @@
 			buildActionMask = 2147483647;
 			files = (
 				ED0000000000000000000101 /* Runestone in Frameworks */,
-				ED0000000000000000000102 /* Markdown in Frameworks */,
-				ED0000000000000000000103 /* GoogleMobileAds in Frameworks */,
-				ED0000000000000000000104 /* GoogleUserMessagingPlatform in Frameworks */,
+				ED0000000000000000000105 /* EditoRoomCore in Frameworks */,
+				ED0000000000000000001000 /* TreeSitterSwiftRunestone in Frameworks */,
+				ED0000000000000000001001 /* TreeSitterJavaScriptRunestone in Frameworks */,
+				ED0000000000000000001002 /* TreeSitterTypeScriptRunestone in Frameworks */,
+				ED0000000000000000001003 /* TreeSitterPythonRunestone in Frameworks */,
+				ED0000000000000000001004 /* TreeSitterJSONRunestone in Frameworks */,
+				ED0000000000000000001005 /* TreeSitterCSSRunestone in Frameworks */,
+				ED0000000000000000001006 /* TreeSitterHTMLRunestone in Frameworks */,
+				ED0000000000000000001007 /* TreeSitterGoRunestone in Frameworks */,
+				ED0000000000000000001008 /* TreeSitterRustRunestone in Frameworks */,
+				ED0000000000000000001009 /* TreeSitterJavaRunestone in Frameworks */,
+				ED0000000000000000001010 /* TreeSitterCRunestone in Frameworks */,
+				ED0000000000000000001011 /* TreeSitterCPPRunestone in Frameworks */,
+				ED0000000000000000001012 /* TreeSitterCSharpRunestone in Frameworks */,
+				ED0000000000000000001013 /* TreeSitterYAMLRunestone in Frameworks */,
+				ED0000000000000000001014 /* TreeSitterTOMLRunestone in Frameworks */,
+				ED0000000000000000001015 /* TreeSitterBashRunestone in Frameworks */,
+				ED0000000000000000001016 /* TreeSitterRubyRunestone in Frameworks */,
+				ED0000000000000000001017 /* TreeSitterPHPRunestone in Frameworks */,
+				ED0000000000000000001018 /* TreeSitterMarkdownRunestone in Frameworks */,
+				ED0000000000000000001019 /* TreeSitterMarkdownInlineRunestone in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -80,7 +115,6 @@
 		ED0000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
-				ED0000000000000000000023 /* EditoRoom.storekit */,
 				ED0000000000000000000031 /* EditoRoom */,
 				ED0000000000000000000032 /* EditoRoomTests */,
 				ED0000000000000000000003 /* Products */,
@@ -117,9 +151,27 @@
 			name = EditoRoom;
 			packageProductDependencies = (
 				ED0000000000000000000201 /* Runestone */,
-				ED0000000000000000000202 /* Markdown */,
-				ED0000000000000000000203 /* GoogleMobileAds */,
-				ED0000000000000000000204 /* GoogleUserMessagingPlatform */,
+				ED0000000000000000000205 /* EditoRoomCore */,
+				ED0000000000000000002000 /* TreeSitterSwiftRunestone */,
+				ED0000000000000000002001 /* TreeSitterJavaScriptRunestone */,
+				ED0000000000000000002002 /* TreeSitterTypeScriptRunestone */,
+				ED0000000000000000002003 /* TreeSitterPythonRunestone */,
+				ED0000000000000000002004 /* TreeSitterJSONRunestone */,
+				ED0000000000000000002005 /* TreeSitterCSSRunestone */,
+				ED0000000000000000002006 /* TreeSitterHTMLRunestone */,
+				ED0000000000000000002007 /* TreeSitterGoRunestone */,
+				ED0000000000000000002008 /* TreeSitterRustRunestone */,
+				ED0000000000000000002009 /* TreeSitterJavaRunestone */,
+				ED0000000000000000002010 /* TreeSitterCRunestone */,
+				ED0000000000000000002011 /* TreeSitterCPPRunestone */,
+				ED0000000000000000002012 /* TreeSitterCSharpRunestone */,
+				ED0000000000000000002013 /* TreeSitterYAMLRunestone */,
+				ED0000000000000000002014 /* TreeSitterTOMLRunestone */,
+				ED0000000000000000002015 /* TreeSitterBashRunestone */,
+				ED0000000000000000002016 /* TreeSitterRubyRunestone */,
+				ED0000000000000000002017 /* TreeSitterPHPRunestone */,
+				ED0000000000000000002018 /* TreeSitterMarkdownRunestone */,
+				ED0000000000000000002019 /* TreeSitterMarkdownInlineRunestone */,
 			);
 			productName = EditoRoom;
 			productReference = ED0000000000000000000021 /* EditoRoom.app */;
@@ -179,9 +231,8 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				ED0000000000000000000211 /* XCRemoteSwiftPackageReference "Runestone" */,
-				ED0000000000000000000212 /* XCRemoteSwiftPackageReference "swift-markdown" */,
-				ED0000000000000000000213 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
-				ED0000000000000000000214 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */,
+				ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */,
+				ED0000000000000000000216 /* XCLocalSwiftPackageReference "EditoRoomCore" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = ED0000000000000000000003 /* Products */;
@@ -401,6 +452,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		ED0000000000000000000216 /* XCLocalSwiftPackageReference "EditoRoomCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = EditoRoomCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		ED0000000000000000000211 /* XCRemoteSwiftPackageReference "Runestone" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -410,28 +468,12 @@
 				minimumVersion = 0.5.2;
 			};
 		};
-		ED0000000000000000000212 /* XCRemoteSwiftPackageReference "swift-markdown" */ = {
+		ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/swiftlang/swift-markdown";
+			repositoryURL = "https://github.com/simonbs/TreeSitterLanguages";
 			requirement = {
 				kind = upToNextMinorVersion;
-				minimumVersion = 0.9.0;
-			};
-		};
-		ED0000000000000000000213 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 13.13.0;
-			};
-		};
-		ED0000000000000000000214 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/googleads/swift-package-manager-google-user-messaging-platform";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 3.1.0;
+				minimumVersion = 0.1.10;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -442,20 +484,109 @@
 			package = ED0000000000000000000211 /* XCRemoteSwiftPackageReference "Runestone" */;
 			productName = Runestone;
 		};
-		ED0000000000000000000202 /* Markdown */ = {
+		ED0000000000000000000205 /* EditoRoomCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = ED0000000000000000000212 /* XCRemoteSwiftPackageReference "swift-markdown" */;
-			productName = Markdown;
+			productName = EditoRoomCore;
 		};
-		ED0000000000000000000203 /* GoogleMobileAds */ = {
+		ED0000000000000000002000 /* TreeSitterSwiftRunestone */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = ED0000000000000000000213 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
-			productName = GoogleMobileAds;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterSwiftRunestone;
 		};
-		ED0000000000000000000204 /* GoogleUserMessagingPlatform */ = {
+		ED0000000000000000002001 /* TreeSitterJavaScriptRunestone */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = ED0000000000000000000214 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */;
-			productName = GoogleUserMessagingPlatform;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterJavaScriptRunestone;
+		};
+		ED0000000000000000002002 /* TreeSitterTypeScriptRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterTypeScriptRunestone;
+		};
+		ED0000000000000000002003 /* TreeSitterPythonRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterPythonRunestone;
+		};
+		ED0000000000000000002004 /* TreeSitterJSONRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterJSONRunestone;
+		};
+		ED0000000000000000002005 /* TreeSitterCSSRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterCSSRunestone;
+		};
+		ED0000000000000000002006 /* TreeSitterHTMLRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterHTMLRunestone;
+		};
+		ED0000000000000000002007 /* TreeSitterGoRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterGoRunestone;
+		};
+		ED0000000000000000002008 /* TreeSitterRustRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterRustRunestone;
+		};
+		ED0000000000000000002009 /* TreeSitterJavaRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterJavaRunestone;
+		};
+		ED0000000000000000002010 /* TreeSitterCRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterCRunestone;
+		};
+		ED0000000000000000002011 /* TreeSitterCPPRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterCPPRunestone;
+		};
+		ED0000000000000000002012 /* TreeSitterCSharpRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterCSharpRunestone;
+		};
+		ED0000000000000000002013 /* TreeSitterYAMLRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterYAMLRunestone;
+		};
+		ED0000000000000000002014 /* TreeSitterTOMLRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterTOMLRunestone;
+		};
+		ED0000000000000000002015 /* TreeSitterBashRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterBashRunestone;
+		};
+		ED0000000000000000002016 /* TreeSitterRubyRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterRubyRunestone;
+		};
+		ED0000000000000000002017 /* TreeSitterPHPRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterPHPRunestone;
+		};
+		ED0000000000000000002018 /* TreeSitterMarkdownRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterMarkdownRunestone;
+		};
+		ED0000000000000000002019 /* TreeSitterMarkdownInlineRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterMarkdownInlineRunestone;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

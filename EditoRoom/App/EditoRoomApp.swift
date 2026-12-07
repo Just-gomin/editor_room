@@ -1,26 +1,31 @@
+import EditoRoomCore
 import SwiftUI
 
 @main
 struct EditoRoomApp: App {
-    @State private var inbox = OpenInbox()
-    @State private var recent = BookmarkStore()
-    @State private var pro = ProStore()
-    @State private var ads = AdsController()
+    @State private var model: AppModel
+
+    init() {
+        let model = AppModel()
+        #if DEBUG
+        if let samples = DebugSamples.install(), model.library.entry(forPath: samples) == nil {
+            _ = try? model.library.record(url: samples)
+        }
+        #endif
+        _model = State(initialValue: model)
+    }
 
     var body: some Scene {
         WindowGroup {
-            SpikeHome()
-                .environment(inbox)
-                .environment(recent)
-                .environment(pro)
-                .environment(ads)
+            RootView()
+                .environment(model)
+                .environment(model.library)
+                .environment(model.settings)
+                .environment(\.fileNavigator, model.navigator)
+                .environment(\.backupStore, model.backups)
                 .tint(RoomColor.primary)
-                .onOpenURL { inbox.receive($0) }
-                .task {
-                    // Pro 여부를 먼저 확인한 뒤에만 광고 SDK 시작을 판단해요.
-                    await pro.start()
-                    await ads.startIfAllowed(isPro: pro.isPro)
-                }
+                .preferredColorScheme(model.settings.appearance.colorScheme)
+                .onOpenURL { model.open($0) }
         }
     }
 }
