@@ -61,9 +61,12 @@ private struct HTMLContent: View {
                 let meta = FileMeta.text(for: model)
                 TitleBlock(title: file.name, meta: meta.0, metaColor: meta.1, isEdited: model.isDirty)
             }
-            ToolbarItemGroup(placement: .topBarTrailing) {
+            ToolbarItem(placement: .topBarTrailing) {
                 RoomSegmented(options: modeOptions, selection: Binding(get: { mode }, set: { chosenMode = $0 }))
                     .fixedSize()
+            }
+            .withoutSharedBackground()
+            ToolbarItemGroup(placement: .topBarTrailing) {
                 if model.isDirty {
                     SaveButton(model: model)
                 }

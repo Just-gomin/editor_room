@@ -104,34 +104,28 @@ struct RoomSegmented<Value: Hashable>: View {
     @Binding var selection: Value
 
     var body: some View {
-        HStack(spacing: 2) {
+        // 시스템 세그먼트를 그대로 써요. 툴바 안에서는 iOS가 유리 캡슐과 함께 네이티브 모양으로 그려요.
+        Picker(selection: $selection) {
             ForEach(options.indices, id: \.self) { index in
-                let (value, label) = options[index]
-                let selected = value == selection
-                Button {
-                    selection = value
-                } label: {
-                    Text(label)
-                        .roomText(.caption)
-                        .foregroundStyle(selected ? RoomColor.ink : RoomColor.inkMuted)
-                        .padding(.horizontal, RoomSpace.space3)
-                        .frame(minHeight: 28)
-                        .background {
-                            if selected {
-                                RoundedRectangle(cornerRadius: RoomRadius.sm)
-                                    .fill(RoomColor.bgSurface)
-                                    .roomShadow(RoomShadow.page)
-                            }
-                        }
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(selected ? .isSelected : [])
+                Text(options[index].1).tag(options[index].0)
             }
+        } label: {
+            EmptyView()
         }
-        .padding(.horizontal, 2)
-        .background(RoomColor.bgSubtle, in: RoundedRectangle(cornerRadius: RoomRadius.md).inset(by: 6))
+        .pickerStyle(.segmented)
+        .labelsHidden()
+    }
+}
+
+extension ToolbarContent {
+    /// 툴바가 항목을 감싸는 유리 캡슐을 꺼요(iOS 26+). 시스템 세그먼트처럼 스스로 유리 캡슐을 그리는 컨트롤이 두 겹으로 보이지 않게 써요.
+    @ToolbarContentBuilder
+    func withoutSharedBackground() -> some ToolbarContent {
+        if #available(iOS 26, *) {
+            sharedBackgroundVisibility(.hidden)
+        } else {
+            self
+        }
     }
 }
 

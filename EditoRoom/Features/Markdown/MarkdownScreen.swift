@@ -54,9 +54,12 @@ private struct MarkdownContent: View {
                 let meta = FileMeta.text(for: model)
                 TitleBlock(title: file.name, meta: meta.0, metaColor: meta.1, isEdited: model.isDirty)
             }
-            ToolbarItemGroup(placement: .topBarTrailing) {
+            ToolbarItem(placement: .topBarTrailing) {
                 RoomSegmented(options: [(MarkdownMode.view, "보기"), (MarkdownMode.edit, "편집")], selection: $mode)
                     .fixedSize()
+            }
+            .withoutSharedBackground()
+            ToolbarItemGroup(placement: .topBarTrailing) {
                 if mode == .edit {
                     // 편집 중에는 캔버스처럼 저장 버튼을 보여 줘요.
                     SaveButton(model: model)
