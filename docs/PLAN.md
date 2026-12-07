@@ -141,7 +141,7 @@ editor_room/
 **출시 전 할 일**
 
 - [ ] KIPRIS에서 'editoroom', '편집실' 상표 검색
-- [ ] 앱 아이콘(디자인 시스템 색으로)
+- [x] 앱 아이콘(디자인 시스템 색으로)
 - [ ] Apple Developer 개인 가입, 인증서와 프로비저닝
 - [ ] TestFlight 내부 테스트
 - [x] 오픈소스 라이선스 화면(Pretendard·JetBrains Mono는 SIL OFL 1.1, Runestone 등은 MIT)
