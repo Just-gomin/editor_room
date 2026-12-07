@@ -39,7 +39,7 @@ editoroom(편집실)은 마크다운·HTML·소스 코드를 열어 보고 바�
 | 영역 | 1순위 | 대안 | 확인할 점 |
 | --- | --- | --- | --- |
 | 파일 열기·저장 | `fileImporter` + 보안 범위 북마크로 직접 구현(캔버스의 '최근 파일' 화면을 살리기 위해) | SwiftUI `DocumentGroup` | 파일 앱·다른 앱에서 연 파일을 원래 위치에 저장, 앱 재시작 후 최근 파일 다시 열기 |
-| 코드 편집기 | [Runestone](https://github.com/simonbs/Runestone)(Tree-sitter, MIT) | `UITextView` + TextKit 2 + 직접 문법 강조 | 마지막 릴리스가 0.5.1(2024년 6월)이라 유지보수 위험, 1MB 파일 스크롤, 한글 입력(IME) |
+| 코드 편집기 | [Runestone](https://github.com/simonbs/Runestone)(Tree-sitter, MIT) | `UITextView` + TextKit 2 + 직접 문법 강조 | 릴리스가 드물어 유지보수 위험(0단계 검증 시점 최신 0.5.2), 1MB 파일 스크롤, 한글 입력(IME) |
 | 마크다운 렌더링 | 마크다운 → HTML 변환 후 WKWebView로 표시(HTML 미리보기와 렌더러 통일, 스타일은 토큰으로 만든 CSS) | [Textual](https://github.com/gonzalezreal/textual)(SwiftUI 네이티브, MarkdownUI 후속) | GFM 표·체크박스·코드 블록, 변환 라이브러리(swift-markdown, cmark-gfm 등) 선택 |
 | HTML 미리보기 | `WKWebView` | — | HTML 문자열 로드, 스크립트 끄기, 상대 경로 이미지·CSS 접근 |
 | 영상 재생 | AVKit(`VideoPlayer`/`AVPlayerViewController`) | — | MP4·MOV 재생, 구간 이동, PiP |
@@ -50,13 +50,15 @@ editoroom(편집실)은 마크다운·HTML·소스 코드를 열어 보고 바�
 
 **검증 체크리스트** (iPhone·iPad 실기기 각각에서 통과해야 해요)
 
-- [ ] 파일 앱과 다른 앱('다른 앱으로 열기')에서 받은 파일을 열고, 수정 후 원래 위치에 저장
-- [ ] 앱을 다시 실행해도 최근 파일을 북마크로 다시 열기
-- [ ] 1MB 텍스트 파일을 편집기에서 열고 스크롤·한글 입력이 끊기지 않음
-- [ ] 마크다운(GFM 표·체크박스·코드 블록)과 HTML 문자열을 스크립트를 끈 상태로 렌더링, 입력 후 300ms 안에 갱신
-- [ ] 1080p MP4를 재생하고 구간 이동
-- [ ] StoreKit 구성 파일로 Pro 구매·복원, 구매 후 광고 SDK 초기화 안 함
-- [ ] Pretendard 4개 굵기와 다크 모드가 토큰대로 렌더링
+- [x] 파일 앱과 다른 앱('다른 앱으로 열기')에서 받은 파일을 열고, 수정 후 원래 위치에 저장
+- [x] 앱을 다시 실행해도 최근 파일을 북마크로 다시 열기
+- [x] 1MB 텍스트 파일을 편집기에서 열고 스크롤·한글 입력이 끊기지 않음
+- [x] 마크다운(GFM 표·체크박스·코드 블록)과 HTML 문자열을 스크립트를 끈 상태로 렌더링, 입력 후 300ms 안에 갱신
+- [x] 1080p MP4를 재생하고 구간 이동
+- [x] StoreKit 구성 파일로 Pro 구매·복원, 구매 후 광고 SDK 초기화 안 함
+- [x] Pretendard 4개 굵기와 다크 모드가 토큰대로 렌더링
+
+**검증 결과** (2026-12-07): iPhone·iPad 실기기에서 7개 모두 통과했어요. 쓴 버전은 Runestone 0.5.2, swift-markdown 0.9.0, Google Mobile Ads 13.13.0, UMP 3.1.0이에요. 편집기는 문법 강조 없이(일반 텍스트) 시험해서, Tree-sitter 강조의 성능은 4단계에서 확인해요.
 
 ## 아키텍처
 
@@ -90,6 +92,7 @@ editor_room/
 
 0. **기술 검증 앱**: 빈 Xcode 프로젝트에 위 후보만 넣어 체크리스트를 돌려요. Flutter 파일은 `flutter-prototype` 브랜치에 보관해요.
     - 완료 기준: 체크리스트 7개가 iPhone·iPad에서 통과, 실패 항목은 대안 확정
+    - 결과: 2026-12-07 통과
 1. **뼈대**: Xcode 프로젝트, EditoRoomCore 패키지, 토큰 생성기 연결, 글꼴 등록, 라이트·다크, iPhone/iPad 레이아웃 셸, String Catalog(한·영), CI 빌드
     - 완료 기준: 빈 화면이 iPhone·iPad에서 빌드되고 다크 모드 전환 동작
 2. **파일 목록**: 파일 열기, 최근 파일(북마크) 저장, 필터와 검색, 파일 종류 배지
@@ -138,5 +141,5 @@ editor_room/
 **열린 결정**
 
 - 결제·광고·가격·공개 연락처 등 출시 결정은 [editoroom 유료 출시 준비](https://claude.ai/artifact/T6zbu8CRUvPckj7hLkRvsR) 문서의 '남은 결정'에서 관리해요.
-- 코드 편집기: Runestone 그대로 쓸지, 포크할지, 직접 구현할지(0단계 결과로 결정)
-- 마크다운 렌더러: HTML 변환 + WKWebView vs Textual(0단계 결과로 결정)
+- 코드 편집기: 0단계를 통과해 Runestone으로 진행해요. 4단계에서 문법 강조 성능이 부족하면 포크나 TextKit 2 직접 구현을 다시 검토해요.
+- 마크다운 렌더러: 0단계를 통과해 HTML 변환(swift-markdown) + WKWebView로 진행해요.

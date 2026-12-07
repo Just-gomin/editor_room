@@ -81,4 +81,4 @@ docs/PLAN.md               개발 계획서
 
 ## 현재 단계
 
-0단계: 기술 검증. docs/PLAN.md '기술 검증' 체크리스트를 iPhone·iPad 실기기에서 확인한다.
+1단계: 뼈대. Xcode 프로젝트 정리, EditoRoomCore 패키지, 토큰 생성기 연결, 글꼴 등록, 라이트·다크, iPhone/iPad 레이아웃 셸, String Catalog(한·영), CI 빌드. 0단계 검증 화면(EditoRoom/Spike/)은 이 단계에서 지운다.
