@@ -1,70 +1,84 @@
 # editoroom (편집실)
 
-마크다운·HTML·소스 코드를 보고 고치고, 사진·영상을 여는 Flutter 앱. Android와 iOS(iPhone·iPad)를 하나의 코드로 지원한다. macOS, Windows, Linux, Web은 지금 범위에서 지원하지 않는다.
+마크다운·HTML·소스 코드를 보고 고치고, 사진·영상을 여는 iPhone·iPad 앱. Swift와 SwiftUI로 만든다. Android는 iOS 출시 뒤 Kotlin(Jetpack Compose)으로 따로 만들 예정이고, macOS·Windows·Web은 지금 범위가 아니다.
 
-- 개발 계획서: docs/PLAN.md (원본 문서: https://claude.ai/artifact/XGVo6bU3iF1UoQHgH5Tnca)
+- 개발 계획서: docs/PLAN.md
 - 유료 출시 준비(결제·광고·스토어): https://claude.ai/artifact/T6zbu8CRUvPckj7hLkRvsR
 - 화면 디자인 캔버스: https://claude.ai/artifact/DpGYzDAU1De45o8kY6eaNJ
 - 디자인 시스템: https://claude.ai/artifact/2gjteX5ouVsL5LPLMBjCQg
 
 화면을 만들거나 고칠 때는 캔버스의 해당 화면을 기준으로 삼는다. 캔버스의 데스크톱 시안 2개(HTML 분할 편집, 영상 보기)는 iPad 넓은 화면을 만들 때 참고한다. 캔버스와 이 문서가 다르면 작업을 멈추고 사용자에게 묻는다.
 
+## 저장소 상태
+
+이 폴더에는 처음 시작했던 Flutter 프로젝트(pubspec.yaml, pubspec.lock, lib/, android/, ios/, assets/, test/, build/, analysis_options.yaml, tool/gen_tokens.dart)가 남아 있다. 사용자에게 확인을 받은 뒤 `flutter-prototype` 브랜치에 보관하고 main에서는 지운다. 그 전에는 Flutter 파일을 고치지 않는다.
+
 ## 명령
 
 ```bash
-flutter pub get
-dart run tool/gen_tokens.dart        # design/tokens.json → lib/design/tokens.g.dart
-dart format .
-flutter analyze
-flutter test
-flutter run -d <ios|android>
+swift tool/gen_tokens.swift                     # design/tokens.json → EditoRoom/Design/RoomTokens.swift
+xcodebuild -scheme EditoRoom -destination 'platform=iOS Simulator,name=iPhone 16' build
+xcodebuild -scheme EditoRoom -destination 'platform=iOS Simulator,name=iPhone 16' test
+swift test --package-path EditoRoomCore         # UI 없는 로직 테스트
+swiftformat . && swiftlint                      # 설치돼 있으면
 ```
 
-작업을 끝내기 전에 `dart format .`, `flutter analyze`, `flutter test`가 모두 통과해야 한다.
+작업을 끝내기 전에 빌드와 테스트가 모두 통과해야 한다. 시뮬레이터 이름은 `xcrun simctl list devices`로 확인해 맞춘다.
 
 ## 구조
 
 ```text
-design/tokens.json      디자인 시스템 원본 (손으로 고치지 않음, 디자인 시스템에서 다시 내려받음)
-tool/gen_tokens.dart    토큰 → Dart 생성기
-lib/app/                라우터(go_router), 테마, 폰/iPad 레이아웃 셸
-lib/design/             tokens.g.dart(생성됨), 공통 위젯(버튼, 칩, 목록 행, 파일 종류 배지)
-lib/core/document/      Document, FileKind, 인코딩·줄바꿈 감지, 자동 백업
-lib/core/platform/      HtmlPreview, VideoPlayerView, FileAccess 인터페이스와 플랫폼별 구현
-lib/features/<기능>/     library, markdown, code, html, image, video
-test/                   단위·위젯·골든 테스트, design_rules_test.dart
+EditoRoom.xcodeproj
+EditoRoom/                 앱 타깃 (iOS 17+, iPhone·iPad)
+  App/                     진입점, 라우팅(NavigationSplitView/Stack), 설정
+  Design/                  RoomTokens.swift(생성됨), 공통 뷰(버튼, 칩, 목록 행, 파일 종류 배지)
+  Features/
+    Library/               최근 파일, 필터, 검색, 파일 열기
+    Markdown/              보기, 편집, 서식 툴바
+    Code/                  문법 강조 보기·편집, 찾기·바꾸기
+    HTML/                  소스+미리보기(WKWebView)
+    Image/                 확대, 회전, 같은 폴더 넘기기
+    Video/                 재생(AVKit), 정보
+  Monetization/            StoreKit 2(Pro 구매·복원), 광고 배너, 동의(UMP·ATT)
+  Resources/Fonts/         Pretendard 정적 OTF 4개, JetBrains Mono
+EditoRoomCore/             Swift Package. UI·UIKit 없이 Foundation만 쓰는 로직
+                           (FileKind 판별, 인코딩·줄바꿈 감지, 문서 상태, 백업, 최근 파일 저장)
+design/tokens.json         디자인 시스템 원본 (손으로 고치지 않음)
+tool/gen_tokens.swift      토큰 → Swift 생성기
+docs/PLAN.md               개발 계획서
 ```
 
-- 상태 관리는 Riverpod, 라우팅은 go_router.
-- 기능 폴더끼리 서로 import하지 않는다. 공유가 필요하면 `core/`나 `design/`으로 올린다.
-- 플랫폼 분기(`Platform.isIOS` 등)는 `lib/core/platform/` 안에서만 한다. 화면 코드는 인터페이스만 쓴다.
+- 상태 관리는 Observation(`@Observable`). 외부 아키텍처 프레임워크는 쓰지 않는다.
+- EditoRoomCore에는 SwiftUI·UIKit을 import하지 않는다. Android로 옮길 때 이 패키지가 Kotlin으로 옮길 기준이 된다.
+- 기능 폴더끼리 서로 참조하지 않는다. 공유가 필요하면 Design/이나 EditoRoomCore로 올린다.
+- 외부 패키지는 Swift Package Manager로만 추가하고, 추가 전에 사용자에게 알린다.
 
-## 디자인 규칙 (테스트로 강제)
+## 디자인 규칙
 
-- 색은 `Theme.of(context).extension<RoomColors>()!`에서만 가져온다. 위젯에 `Color(0x…)`, `Colors.*` hex를 쓰지 않는다.
-- 글자 스타일은 `RoomText`, 간격은 `RoomSpace`, 반경은 `RoomRadius`, 선 굵기는 `RoomStroke`, 그림자는 `RoomShadow`를 쓴다.
-- 글자 크기와 선 굵기는 모두 짝수 정수(px). 아이콘 선 2, 구분선 2, 캐럿·포커스 2, 굵은 막대 4.
+- 색은 `RoomColor`, 글자는 `.roomText(RoomTextStyle.body)`, 간격 `RoomSpace`, 반경 `RoomRadius`, 선 굵기 `RoomStroke`, 그림자 `.roomShadow(RoomShadow.page)`만 쓴다. 뷰에 hex 색이나 숫자 글자 크기를 직접 쓰지 않는다.
+- 글자 크기와 선 굵기는 모두 짝수 정수(pt). 아이콘 선 2, 구분선 2, 캐럿·포커스 2, 굵은 막대 4.
+- 아이콘은 SF Symbols를 쓰되 굵기를 `.medium` 이하로 맞추고, 시안에 없는 아이콘은 사용자에게 묻는다.
 - 터치 대상은 최소 44×44.
-- `primary`를 글자로 쓸 때: 흰 바탕(`bgSurface`, `bgApp`)에서는 `primary`, 크림·회색·선택 바탕에서는 `primaryStrong`.
-- 링크는 `wood` 색 + 밑줄. 저장 안 됨 표시는 `edited`(파랑) 6px 점.
-- UI 글꼴은 `Pretendard Variable`(가변 글꼴 하나, 굵기는 fontVariations 'wght'), 코드는 `JetBrains Mono`.
-- 상태 표시줄, 신호등 버튼 등 특정 OS 모양을 흉내 내지 않는다.
+- `primary`를 글자로 쓸 때: 흰 바탕에서는 `primary`, 크림·회색·선택 바탕에서는 `primaryStrong`.
+- 링크는 `wood` 색 + 밑줄. 저장 안 됨 표시는 `edited`(파랑) 6pt 점.
+- 글자 크기 조절(Dynamic Type)을 막지 않는다. `RoomTextStyle`이 `relativeTo`로 따라간다.
+- 상태 표시줄, 홈 인디케이터를 그리지 않는다. 시스템 것을 쓴다.
 
 ## 문구
 
 - 해요체, 짧게. 버튼은 동사로 끝낸다(저장, 열기, 공유).
 - 메타 정보는 가운뎃점으로 잇는다: `todo-app · 오후 2:02 · 2.4KB`.
 - 앱 이름은 소문자 `editoroom`, 한글로는 '편집실'.
+- 모든 문구는 String Catalog(`Localizable.xcstrings`)에 한국어·영어로 넣는다.
 
 ## 작업 방식
 
 1. 작업 하나 = 화면 하나 또는 기능 조각 하나. 먼저 계획(바꿀 파일, 추가할 테스트)을 말하고 승인을 받은 뒤 구현한다.
-2. 새 화면은 캔버스 화면과 비교하는 골든 테스트를 함께 만든다(라이트·다크 둘 다).
-3. 패키지를 추가하기 전에 Android·iOS 지원 여부를 pub.dev에서 확인하고, docs/PLAN.md의 '기술 검증' 표와 다르면 알린다.
-4. 사용자 파일은 절대 몰래 덮어쓰지 않는다. 저장은 명시적인 저장 동작이나 사용자가 켠 자동 저장에서만 한다.
-5. HTML 미리보기는 기본으로 스크립트를 끈다.
-6. 지원 플랫폼은 android, ios뿐이다. 이미 만들어진 macos/, windows/ 폴더는 사용자에게 확인한 뒤 지운다.
+2. 로직은 EditoRoomCore에 넣고 XCTest(또는 Swift Testing)로 테스트한다. 화면은 SwiftUI Preview를 라이트·다크, iPhone·iPad로 만든다.
+3. 사용자 파일은 절대 몰래 덮어쓰지 않는다. 저장은 명시적인 저장 동작이나 사용자가 켠 자동 저장에서만 한다. 파일 접근은 보안 범위 URL(`startAccessingSecurityScopedResource`)과 북마크로 한다.
+4. HTML 미리보기는 기본으로 스크립트를 끈다(`WKWebpagePreferences.allowsContentJavaScript = false`).
+5. 패키지 버전이나 API 지원 여부가 docs/PLAN.md와 다르면 알린다.
 
 ## 현재 단계
 
-0단계: 기술 검증 앱. docs/PLAN.md '기술 검증' 체크리스트 6개를 iOS 실기기와 Android 에뮬레이터에서 확인한다. Android 실기기 성능 확인(2·3·4번)은 7단계 전으로 미룬다.
+0단계: 기술 검증. docs/PLAN.md '기술 검증' 체크리스트를 iPhone·iPad 실기기에서 확인한다.
