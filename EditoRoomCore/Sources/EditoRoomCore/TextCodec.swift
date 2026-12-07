@@ -128,8 +128,23 @@ public enum TextCodec {
     }
 
     public static func normalize(_ text: String) -> String {
-        guard text.contains("\r") else { return text }
-        return text.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
+        // "\r\n"은 Swift에서 글자(Character) 하나라서 String.contains("\r")로는 못 찾을 수 있어요.
+        // 툴체인에 따라 결과가 달라지지 않게 유니코드 스칼라 단위로 봐요.
+        let scalars = text.unicodeScalars
+        guard scalars.contains("\r") else { return text }
+        var result = String.UnicodeScalarView()
+        var index = scalars.startIndex
+        while index < scalars.endIndex {
+            let scalar = scalars[index]
+            index = scalars.index(after: index)
+            if scalar == "\r" {
+                result.append("\n")
+                if index < scalars.endIndex, scalars[index] == "\n" { index = scalars.index(after: index) }
+            } else {
+                result.append(scalar)
+            }
+        }
+        return String(result)
     }
 
     /// 앞 8KB에 NUL 바이트가 있으면 바이너리로 봐요.
