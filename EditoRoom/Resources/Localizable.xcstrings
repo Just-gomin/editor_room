@@ -93,6 +93,22 @@
         }
       }
     },
+    "구간": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapters"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구간"
+          }
+        }
+      }
+    },
     "굵게": {
       "localizations": {
         "en": {
@@ -169,6 +185,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "기울임"
+          }
+        }
+      }
+    },
+    "길이": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "길이"
           }
         }
       }
@@ -281,6 +313,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "링크"
+          }
+        }
+      }
+    },
+    "만든 날": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "만든 날"
           }
         }
       }
@@ -733,6 +781,22 @@
         }
       }
     },
+    "없음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "없음"
+          }
+        }
+      }
+    },
     "열 수 없어요": {
       "localizations": {
         "en": {
@@ -921,6 +985,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "자동 저장"
+          }
+        }
+      }
+    },
+    "자막": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subtitles"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자막"
           }
         }
       }
@@ -1257,6 +1337,22 @@
         }
       }
     },
+    "코덱": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codec"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코덱"
+          }
+        }
+      }
+    },
     "코드": {
       "localizations": {
         "en": {
@@ -1529,6 +1625,22 @@
         }
       }
     },
+    "프레임": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frame rate"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프레임"
+          }
+        }
+      }
+    },
     "항목 %lld개": {
       "localizations": {
         "en": {
@@ -1553,6 +1665,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "항목 %lld개"
+          }
+        }
+      }
+    },
+    "해상도": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resolution"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "해상도"
           }
         }
       }
