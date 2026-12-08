@@ -3,6 +3,7 @@ import SwiftUI
 /// 설정: 화면 모드, 자동 저장, 정보
 struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
+    @Environment(ProStore.self) private var pro
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -32,6 +33,23 @@ struct SettingsView: View {
                 } footer: {
                     Text("켜면 입력을 멈추고 2초 뒤 원래 파일에 저장해요. 꺼 두면 저장을 눌렀을 때만 저장하고, 그 전까지는 앱 안에 백업해 둬요.")
                         .roomText(.caption)
+                }
+                .listRowBackground(RoomColor.bgSurface)
+
+                Section {
+                    NavigationLink {
+                        ProView()
+                    } label: {
+                        LabeledContent {
+                            if pro.isPro {
+                                Text("사용 중").roomText(.body)
+                            }
+                        } label: {
+                            Text("광고 제거").roomText(.body)
+                        }
+                    }
+                } header: {
+                    Text("editoroom Pro").roomText(.caption).foregroundStyle(RoomColor.inkMuted)
                 }
                 .listRowBackground(RoomColor.bgSurface)
 
@@ -95,9 +113,10 @@ struct LicensesView: View {
 }
 
 #Preview("설정 · 라이트") {
-    SettingsView().environment(AppSettings())
+    SettingsView().environment(AppSettings()).environment(ProStore(defaults: UserDefaults(suiteName: "preview.pro")!))
 }
 
 #Preview("설정 · 다크") {
-    SettingsView().environment(AppSettings()).preferredColorScheme(.dark)
+    SettingsView().environment(AppSettings()).environment(ProStore(defaults: UserDefaults(suiteName: "preview.pro")!))
+        .preferredColorScheme(.dark)
 }

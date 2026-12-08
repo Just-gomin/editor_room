@@ -8,6 +8,7 @@ final class AppModel {
     let library: LibraryStore
     let backups: BackupStore
     let settings = AppSettings()
+    let pro = ProStore()
 
     /// iPhone(좁은 화면) 이동 경로
     var path: [Route] = []
