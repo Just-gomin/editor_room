@@ -3,6 +3,7 @@ import GoogleMobileAds
 import SwiftUI
 
 /// 파일 목록 하단의 광고 자리: 배너 하나와 '광고 제거' 버튼. 배너는 화면 너비 그대로 펼쳐요(앵커 적응형 배너).
+/// AdMob 배치 정책(버튼 바로 옆 배너 금지)에 따라 배너 위아래에 여백을 둬서 잘못 누르는 일을 줄여요.
 /// Pro이거나 광고 SDK가 시작되지 않았거나 광고를 받지 못하면 아무것도 그리지 않아요.
 struct AdBanner: View {
     @Environment(ProStore.self) private var pro
@@ -27,6 +28,7 @@ struct AdBanner: View {
                     .padding(.horizontal, RoomSpace.space4)
                     .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
                     if width > 0 {
+                        Spacer().frame(height: RoomSpace.space2)
                         let size = currentOrientationAnchoredAdaptiveBanner(width: width)
                         BannerAdView(unitID: ads.bannerUnitID, size: size) { failed = !$0 }
                             .frame(width: min(size.size.width, width), height: size.size.height)
@@ -34,7 +36,7 @@ struct AdBanner: View {
                             .frame(maxWidth: .infinity)
                     }
                 }
-                .padding(.bottom, RoomSpace.space2)
+                .padding(.bottom, RoomSpace.space6)
             }
         }
         .frame(maxWidth: .infinity)
