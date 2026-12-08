@@ -77,6 +77,22 @@
         }
       }
     },
+    "개인정보 옵션": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy Options"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개인정보 옵션"
+          }
+        }
+      }
+    },
     "검색어 지우기": {
       "localizations": {
         "en": {
@@ -105,6 +121,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "공유"
+          }
+        }
+      }
+    },
+    "광고": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고"
           }
         }
       }
@@ -169,6 +201,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "광고만 사라져요. 모든 기능은 지금처럼 무료예요."
+          }
+        }
+      }
+    },
+    "광고에 쓰는 정보의 동의를 바꾸거나 철회해요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change or withdraw your consent for the data used for ads."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고에 쓰는 정보의 동의를 바꾸거나 철회해요."
           }
         }
       }

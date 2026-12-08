@@ -9,6 +9,7 @@ final class AppModel {
     let backups: BackupStore
     let settings = AppSettings()
     let pro = ProStore()
+    let ads = AdsController()
 
     /// iPhone(좁은 화면) 이동 경로
     var path: [Route] = []

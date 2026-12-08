@@ -119,6 +119,9 @@ editor_room/
     - 재생 컨트롤은 캔버스의 직접 그린 컨트롤 대신 시스템 플레이어(`AVPlayerViewController`)를 써요. PiP를 위해 백그라운드 모드 `audio`를 켰어요.
     - 여기까지가 v0.3이에요.
 10. **수익화와 출시**: Pro 구매·복원, 광고 배너, 동의 화면, App Store 제출 준비('유료 출시 준비' 문서의 체크리스트)
+    - 10-1 Pro 구매·복원: 2026-12-08 구현(StoreKit 2, 시스템 `ProductView`, 설정의 '광고 제거')
+    - 10-2 광고 배너·동의: 2026-12-08 구현. Google Mobile Ads 13.13.0, UMP 3.1.0. 추적 허용(ATT) 팝업 없이 비맞춤 광고만 요청하고, 배너는 파일 목록 아래 막대 위에 하나만 둬요. EEA 등에서는 설정에 '개인정보 옵션'이 생겨요.
+    - 출시 전: 빌드 설정 `ADMOB_APP_ID`·`ADMOB_BANNER_ID`(지금은 Google 테스트 ID)를 AdMob에서 만든 실제 값으로 바꾸고, AdMob 콘솔에서 동의 메시지(GDPR)를 게시해요.
 
 ## Claude Code 작업 방식
 

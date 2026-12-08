@@ -22,12 +22,14 @@ struct EditoRoomApp: App {
                 .environment(model.library)
                 .environment(model.settings)
                 .environment(model.pro)
+                .environment(model.ads)
                 .environment(\.fileNavigator, model.navigator)
                 .environment(\.backupStore, model.backups)
                 .tint(RoomColor.primary)
                 .preferredColorScheme(model.settings.appearance.colorScheme)
                 .onOpenURL { model.open($0) }
                 .task { await model.pro.start() }
+                .task(id: model.pro.status) { await model.ads.prepare(pro: model.pro.status) }
         }
     }
 }

@@ -11,7 +11,7 @@ struct RootView: View {
         Group {
             if sizeClass == .regular {
                 NavigationSplitView {
-                    LibraryView()
+                    LibraryView { AdBanner() }
                         .navigationSplitViewColumnWidth(min: 300, ideal: 340, max: 420)
                 } detail: {
                     NavigationStack(path: $model.detailPath) {
@@ -31,7 +31,7 @@ struct RootView: View {
                 .navigationSplitViewStyle(.balanced)
             } else {
                 NavigationStack(path: $model.path) {
-                    LibraryView()
+                    LibraryView { AdBanner() }
                         .navigationDestination(for: Route.self) { RouteView(route: $0) }
                 }
             }

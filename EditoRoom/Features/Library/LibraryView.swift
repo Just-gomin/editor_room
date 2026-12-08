@@ -3,7 +3,14 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 /// 첫 화면: 최근 파일, 필터, 검색, 파일 열기
-struct LibraryView: View {
+/// `accessory`는 아래 막대 위에 붙는 자리예요(앱이 광고 배너를 넣어요).
+struct LibraryView<Accessory: View>: View {
+    private let accessory: Accessory
+
+    init(@ViewBuilder accessory: () -> Accessory) {
+        self.accessory = accessory()
+    }
+
     @Environment(LibraryStore.self) private var library
     @Environment(\.fileNavigator) private var navigator
     @Environment(\.backupStore) private var backups
@@ -133,6 +140,16 @@ struct LibraryView: View {
     // MARK: 아래 막대
 
     private var bottomBar: some View {
+        VStack(spacing: 0) {
+            accessory
+            bottomButtons
+                .padding(.horizontal, RoomSpace.space4)
+        }
+        .padding(.vertical, RoomSpace.space2)
+        .roomBar(edge: .bottom)
+    }
+
+    private var bottomButtons: some View {
         HStack(spacing: RoomSpace.space2) {
             Button {
                 isImportingFile = true
@@ -160,9 +177,6 @@ struct LibraryView: View {
                 if case .success(let url) = result { navigator.openURL(url) }
             }
         }
-        .padding(.horizontal, RoomSpace.space4)
-        .padding(.vertical, RoomSpace.space2)
-        .roomBar(edge: .bottom)
     }
 
     private func meta(for file: RecentFile) -> String {
@@ -268,6 +282,10 @@ struct RowButtonStyle: ButtonStyle {
         configuration.label
             .background(configuration.isPressed ? RoomColor.bgSunken : RoomColor.bgSurface)
     }
+}
+
+extension LibraryView where Accessory == EmptyView {
+    init() { self.init { EmptyView() } }
 }
 
 #Preview("파일 목록 · 라이트") {
