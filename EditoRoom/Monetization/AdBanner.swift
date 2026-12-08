@@ -12,10 +12,20 @@ struct AdBanner: View {
     @State private var width: CGFloat = 0
     @State private var failed = false
     @State private var isShowingPro = false
+    #if DEBUG
+    @AppStorage("debug.hideAds") private var debugHideAds = false
+    #endif
+
+    private var isVisible: Bool {
+        #if DEBUG
+        if debugHideAds { return false }
+        #endif
+        return AdPolicy.shouldShowBanner(pro: pro.status, sdkStarted: ads.sdkStarted) && !failed
+    }
 
     var body: some View {
         VStack(spacing: 0) {
-            if AdPolicy.shouldShowBanner(pro: pro.status, sdkStarted: ads.sdkStarted), !failed {
+            if isVisible {
                 VStack(spacing: 0) {
                     HStack {
                         Text("광고").roomText(.caption).foregroundStyle(RoomColor.inkMuted)
