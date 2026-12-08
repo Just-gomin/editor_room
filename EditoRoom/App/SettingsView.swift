@@ -4,6 +4,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(ProStore.self) private var pro
+    @Environment(AdsController.self) private var ads
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -52,6 +53,21 @@ struct SettingsView: View {
                     Text("editoroom Pro").roomText(.caption).foregroundStyle(RoomColor.inkMuted)
                 }
                 .listRowBackground(RoomColor.bgSurface)
+
+                if ads.privacyOptionsRequired && !pro.isPro {
+                    Section {
+                        Button {
+                            Task { await ads.presentPrivacyOptions() }
+                        } label: {
+                            Text("개인정보 옵션").roomText(.body).foregroundStyle(RoomColor.primary)
+                        }
+                    } header: {
+                        Text("광고").roomText(.caption).foregroundStyle(RoomColor.inkMuted)
+                    } footer: {
+                        Text("광고에 쓰는 정보의 동의를 바꾸거나 철회해요.").roomText(.caption)
+                    }
+                    .listRowBackground(RoomColor.bgSurface)
+                }
 
                 Section {
                     NavigationLink {
@@ -113,10 +129,10 @@ struct LicensesView: View {
 }
 
 #Preview("설정 · 라이트") {
-    SettingsView().environment(AppSettings()).environment(ProStore(defaults: UserDefaults(suiteName: "preview.pro")!))
+    SettingsView().environment(AppSettings()).environment(ProStore(defaults: UserDefaults(suiteName: "preview.pro")!)).environment(AdsController())
 }
 
 #Preview("설정 · 다크") {
-    SettingsView().environment(AppSettings()).environment(ProStore(defaults: UserDefaults(suiteName: "preview.pro")!))
+    SettingsView().environment(AppSettings()).environment(ProStore(defaults: UserDefaults(suiteName: "preview.pro")!)).environment(AdsController())
         .preferredColorScheme(.dark)
 }

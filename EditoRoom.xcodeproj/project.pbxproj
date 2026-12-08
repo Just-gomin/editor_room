@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		ED0000000000000000000103 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000000203 /* GoogleMobileAds */; };
+		ED0000000000000000000104 /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000000204 /* GoogleUserMessagingPlatform */; };
 		ED0000000000000000000101 /* Runestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000000201 /* Runestone */; };
 		ED0000000000000000000105 /* EditoRoomCore in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000000205 /* EditoRoomCore */; };
 		ED0000000000000000001000 /* TreeSitterSwiftRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = ED0000000000000000002000 /* TreeSitterSwiftRunestone */; };
@@ -79,6 +81,8 @@
 			files = (
 				ED0000000000000000000101 /* Runestone in Frameworks */,
 				ED0000000000000000000105 /* EditoRoomCore in Frameworks */,
+				ED0000000000000000000103 /* GoogleMobileAds in Frameworks */,
+				ED0000000000000000000104 /* GoogleUserMessagingPlatform in Frameworks */,
 				ED0000000000000000001000 /* TreeSitterSwiftRunestone in Frameworks */,
 				ED0000000000000000001001 /* TreeSitterJavaScriptRunestone in Frameworks */,
 				ED0000000000000000001002 /* TreeSitterTypeScriptRunestone in Frameworks */,
@@ -152,6 +156,8 @@
 			packageProductDependencies = (
 				ED0000000000000000000201 /* Runestone */,
 				ED0000000000000000000205 /* EditoRoomCore */,
+				ED0000000000000000000203 /* GoogleMobileAds */,
+				ED0000000000000000000204 /* GoogleUserMessagingPlatform */,
 				ED0000000000000000002000 /* TreeSitterSwiftRunestone */,
 				ED0000000000000000002001 /* TreeSitterJavaScriptRunestone */,
 				ED0000000000000000002002 /* TreeSitterTypeScriptRunestone */,
@@ -233,6 +239,8 @@
 				ED0000000000000000000211 /* XCRemoteSwiftPackageReference "Runestone" */,
 				ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */,
 				ED0000000000000000000216 /* XCLocalSwiftPackageReference "EditoRoomCore" */,
+				ED0000000000000000000213 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+				ED0000000000000000000214 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = ED0000000000000000000003 /* Products */;
@@ -351,6 +359,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				ADMOB_APP_ID = "ca-app-pub-3940256099942544~1458002511";
+				ADMOB_BANNER_ID = "ca-app-pub-3940256099942544/2435281174";
 				MARKETING_VERSION = 0.0.1;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = app.editoroom;
@@ -380,6 +390,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				ADMOB_APP_ID = "ca-app-pub-3940256099942544~1458002511";
+				ADMOB_BANNER_ID = "ca-app-pub-3940256099942544/2435281174";
 				MARKETING_VERSION = 0.0.1;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = app.editoroom;
@@ -476,6 +488,22 @@
 			requirement = {
 				kind = upToNextMinorVersion;
 				minimumVersion = 0.1.10;
+			};
+		};
+		ED0000000000000000000213 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.13.0;
+			};
+		};
+		ED0000000000000000000214 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-user-messaging-platform";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.1.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -589,6 +617,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = ED0000000000000000000215 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
 			productName = TreeSitterMarkdownInlineRunestone;
+		};
+		ED0000000000000000000203 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000213 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+		ED0000000000000000000204 /* GoogleUserMessagingPlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED0000000000000000000214 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */;
+			productName = GoogleUserMessagingPlatform;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
