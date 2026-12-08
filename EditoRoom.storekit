@@ -1,0 +1,37 @@
+{
+  "identifier" : "ED5C0001",
+  "nonRenewingSubscriptions" : [ ],
+  "products" : [
+    {
+      "displayPrice" : "5.99",
+      "familyShareable" : false,
+      "internalID" : "ED5C0002",
+      "localizations" : [
+        {
+          "description" : "광고를 없애요. 모든 기능은 그대로 무료예요.",
+          "displayName" : "editoroom Pro",
+          "locale" : "ko"
+        },
+        {
+          "description" : "Removes ads. Every feature stays free.",
+          "displayName" : "editoroom Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "app.editoroom.pro",
+      "referenceName" : "editoroom Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "ED5C0003",
+    "_developerTeamID" : "",
+    "_locale" : "ko",
+    "_storefront" : "USA"
+  },
+  "subscriptionGroups" : [ ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

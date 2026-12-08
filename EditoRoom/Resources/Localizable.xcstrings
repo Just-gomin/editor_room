@@ -61,6 +61,22 @@
         }
       }
     },
+    "editoroom Pro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "editoroom Pro"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "editoroom Pro"
+          }
+        }
+      }
+    },
     "검색어 지우기": {
       "localizations": {
         "en": {
@@ -93,6 +109,70 @@
         }
       }
     },
+    "광고 없이 쓰고 있어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're using editoroom without ads"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고 없이 쓰고 있어요"
+          }
+        }
+      }
+    },
+    "광고 제거": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Ads"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고 제거"
+          }
+        }
+      }
+    },
+    "광고를 없앴어요. 고마워요!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ads removed. Thank you!"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고를 없앴어요. 고마워요!"
+          }
+        }
+      }
+    },
+    "광고만 사라져요. 모든 기능은 지금처럼 무료예요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the ads go away. Every feature stays free."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "광고만 사라져요. 모든 기능은 지금처럼 무료예요."
+          }
+        }
+      }
+    },
     "구간": {
       "localizations": {
         "en": {
@@ -105,6 +185,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "구간"
+          }
+        }
+      }
+    },
+    "구매 복원": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Purchase"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구매 복원"
+          }
+        }
+      }
+    },
+    "구매 승인을 기다리고 있어요. 승인되면 광고가 사라져요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for approval. Ads go away once the purchase is approved."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구매 승인을 기다리고 있어요. 승인되면 광고가 사라져요."
+          }
+        }
+      }
+    },
+    "구매를 복원했어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchase restored."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구매를 복원했어요."
+          }
+        }
+      }
+    },
+    "구매를 확인하지 못했어요. 잠시 뒤 '구매 복원'을 눌러 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't verify the purchase. Tap Restore Purchase in a moment."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구매를 확인하지 못했어요. 잠시 뒤 '구매 복원'을 눌러 주세요."
+          }
+        }
+      }
+    },
+    "구매하지 못했어요: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't complete the purchase: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구매하지 못했어요: %@"
           }
         }
       }
@@ -173,6 +333,22 @@
         }
       }
     },
+    "기기를 바꿨거나 앱을 다시 설치했다면 눌러 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap this if you changed devices or reinstalled the app."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기를 바꿨거나 앱을 다시 설치했다면 눌러 주세요."
+          }
+        }
+      }
+    },
     "기울임": {
       "localizations": {
         "en": {
@@ -233,6 +409,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "다른 이름이나 내용으로 찾아 보세요."
+          }
+        }
+      }
+    },
+    "다시 시도": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try Again"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 시도"
           }
         }
       }
@@ -541,6 +733,38 @@
         }
       }
     },
+    "복원하지 못했어요: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't restore: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복원하지 못했어요: %@"
+          }
+        }
+      }
+    },
+    "복원할 구매가 없어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There's no purchase to restore."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복원할 구매가 없어요."
+          }
+        }
+      }
+    },
     "분할": {
       "localizations": {
         "en": {
@@ -573,6 +797,22 @@
         }
       }
     },
+    "사용 중": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용 중"
+          }
+        }
+      }
+    },
     "사진·영상": {
       "localizations": {
         "en": {
@@ -601,6 +841,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "사진을 열 수 없어요"
+          }
+        }
+      }
+    },
+    "상품 정보를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load the product. Check your internet connection."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상품 정보를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."
           }
         }
       }
@@ -1637,6 +1893,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "프레임"
+          }
+        }
+      }
+    },
+    "한 번 사면 같은 Apple 계정의 iPhone·iPad에서 계속 써요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy once and keep it on every iPhone and iPad signed in to the same Apple Account."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 번 사면 같은 Apple 계정의 iPhone·iPad에서 계속 써요."
           }
         }
       }
