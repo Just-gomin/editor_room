@@ -42,7 +42,8 @@ final class ProStoreTests: XCTestCase {
 
     func testPurchaseMakesPro() async throws {
         let store = ProStore(defaults: defaults)
-        let product = try XCTUnwrap(try await Product.products(for: [ProEntitlement.productID]).first)
+        let products = try await Product.products(for: [ProEntitlement.productID])
+        let product = try XCTUnwrap(products.first)
         let result = try await product.purchase()
         await store.handle(.success(result))
         XCTAssertEqual(store.status, .pro)
