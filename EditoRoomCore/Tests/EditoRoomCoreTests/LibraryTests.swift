@@ -1,3 +1,4 @@
+import Observation
 import XCTest
 @testable import EditoRoomCore
 
@@ -75,6 +76,34 @@ final class LibraryTests: XCTestCase {
         XCTAssertEqual(store.all().count, 1)
         store.remove(record.id)
         XCTAssertNil(store.load(record.id))
+    }
+
+    /// 목록의 저장 안 됨 점은 ids를 봐요. 저장·삭제를 바로 따라가야 해요.
+    func testBackupStoreIDsFollowSaveAndRemove() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let store = BackupStore(directory: dir)
+        XCTAssertTrue(store.ids.isEmpty)
+        let record = BackupRecord(id: UUID(), name: "a.md", text: "편집 중", encoding: .utf8, lineEnding: .lf, bookmark: nil, savedAt: Date())
+        try store.save(record)
+        XCTAssertEqual(store.ids, [record.id])
+        // 다시 실행했을 때처럼 새로 만들어도 폴더에 있는 백업을 읽어 와요.
+        XCTAssertEqual(BackupStore(directory: dir).ids, [record.id])
+        store.remove(record.id)
+        XCTAssertTrue(store.ids.isEmpty)
+        XCTAssertTrue(BackupStore(directory: dir).ids.isEmpty)
+    }
+
+    func testBackupStoreIDsChangeIsObserved() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let store = BackupStore(directory: dir)
+        let record = BackupRecord(id: UUID(), name: "a.md", text: "편집 중", encoding: .utf8, lineEnding: .lf, bookmark: nil, savedAt: Date())
+        try store.save(record)
+        var changed = false
+        withObservationTracking { _ = store.ids } onChange: { changed = true }
+        store.remove(record.id)
+        XCTAssertTrue(changed)
     }
 
     func testMetaFormat() {

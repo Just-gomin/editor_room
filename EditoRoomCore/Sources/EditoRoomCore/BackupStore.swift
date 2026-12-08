@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 
 /// 저장하지 않은 편집 내용의 백업 한 건
 public struct BackupRecord: Codable, Identifiable, Equatable, Sendable {
@@ -24,13 +25,20 @@ public struct BackupRecord: Codable, Identifiable, Equatable, Sendable {
 }
 
 /// 앱 컨테이너 안에 편집 내용을 백업해요. 사용자 파일은 건드리지 않아요.
+/// `ids`를 지켜보면 목록이 백업이 생기고 사라지는 걸 바로 따라가요(저장 안 됨 점).
+@Observable
 public final class BackupStore: @unchecked Sendable {
     public let directory: URL
-    private let lock = NSLock()
+    /// 지금 백업이 있는 문서 id
+    public private(set) var ids: Set<UUID>
+    @ObservationIgnored private let lock = NSLock()
 
     public init(directory: URL) {
         self.directory = directory
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let files = (try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? []
+        ids = Set(files.filter { $0.pathExtension == "json" }
+            .compactMap { UUID(uuidString: $0.deletingPathExtension().lastPathComponent) })
     }
 
     private func url(for id: UUID) -> URL {
@@ -42,6 +50,7 @@ public final class BackupStore: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         try data.write(to: url(for: record.id), options: .atomic)
+        if !ids.contains(record.id) { ids.insert(record.id) }
     }
 
     public func load(_ id: UUID) -> BackupRecord? {
@@ -66,5 +75,6 @@ public final class BackupStore: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         try? FileManager.default.removeItem(at: url(for: id))
+        if ids.contains(id) { ids.remove(id) }
     }
 }

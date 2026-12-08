@@ -81,10 +81,15 @@ final class FileModelTests: XCTestCase {
         let model = TextFileModel(id: id, url: file, bookmark: nil, backups: backups)
         await model.load()
         XCTAssertEqual(model.text, "edited")
+        XCTAssertTrue(backups.ids.contains(id))
         model.discardRestoredBackup()
         XCTAssertEqual(model.text, "saved")
         XCTAssertFalse(model.isDirty)
         XCTAssertNil(backups.load(id))
+        XCTAssertFalse(backups.ids.contains(id))
+        // 화면을 떠날 때의 백업도 다시 만들지 않아요.
+        model.flushBackup()
+        XCTAssertFalse(backups.ids.contains(id))
     }
 
     @MainActor
