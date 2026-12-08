@@ -3,18 +3,14 @@ import StoreKitTest
 import XCTest
 @testable import EditoRoom
 
-/// 저장소 루트의 StoreKit 구성 파일로 구매·환불·복원을 시험해요.
+/// 테스트 번들에 든 StoreKit 구성 파일(EditoRoom.storekit)로 구매·환불·복원을 시험해요.
 @MainActor
 final class ProStoreTests: XCTestCase {
     private var session: SKTestSession!
     private var defaults: UserDefaults!
 
     override func setUp() async throws {
-        let config = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .appendingPathComponent("EditoRoom.storekit")
-        session = try SKTestSession(contentsOf: config)
+        session = try SKTestSession(configurationFileNamed: "EditoRoom")
         session.disableDialogs = true
         session.clearTransactions()
         defaults = UserDefaults(suiteName: "ProStoreTests")

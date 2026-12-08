@@ -61,7 +61,7 @@
          </BuildableReference>
       </BuildableProductRunnable>
       <StoreKitConfigurationFileReference
-         identifier = "../../EditoRoom.storekit">
+         identifier = "../../EditoRoomTests/EditoRoom.storekit">
       </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction
