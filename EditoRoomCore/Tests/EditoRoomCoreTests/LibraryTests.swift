@@ -100,10 +100,10 @@ final class LibraryTests: XCTestCase {
         let store = BackupStore(directory: dir)
         let record = BackupRecord(id: UUID(), name: "a.md", text: "편집 중", encoding: .utf8, lineEnding: .lf, bookmark: nil, savedAt: Date())
         try store.save(record)
-        var changed = false
-        withObservationTracking { _ = store.ids } onChange: { changed = true }
+        let changed = ChangeFlag()
+        withObservationTracking { _ = store.ids } onChange: { changed.value = true }
         store.remove(record.id)
-        XCTAssertTrue(changed)
+        XCTAssertTrue(changed.value)
     }
 
     func testMetaFormat() {
@@ -121,4 +121,9 @@ final class LibraryTests: XCTestCase {
         XCTAssertEqual(MetaFormat.time(today, now: now, calendar: calendar, locale: ko), "오후 2:02")
         XCTAssertEqual(MetaFormat.time(wednesday, now: now, calendar: calendar, locale: ko), "수요일")
     }
+}
+
+/// onChange 클로저(@Sendable)에서 바꿀 수 있는 표시. 테스트 안에서 한 스레드로만 써요.
+private final class ChangeFlag: @unchecked Sendable {
+    var value = false
 }
