@@ -2,6 +2,10 @@ import SwiftUI
 
 /// 설정: 화면 모드, 자동 저장, 정보
 struct SettingsView: View {
+    #if DEBUG
+    /// 스토어 스크린샷용. DEBUG 빌드에만 있어요.
+    @AppStorage("debug.hideAds") private var debugHideAds = false
+    #endif
     @Environment(AppSettings.self) private var settings
     @Environment(ProStore.self) private var pro
     @Environment(AdsController.self) private var ads
@@ -85,6 +89,17 @@ struct SettingsView: View {
                     Text("정보").roomText(.caption).foregroundStyle(RoomColor.inkMuted)
                 }
                 .listRowBackground(RoomColor.bgSurface)
+
+                #if DEBUG
+                Section {
+                    Toggle(isOn: $debugHideAds) {
+                        Text(verbatim: "Hide ads (screenshots)").roomText(.body)
+                    }
+                } header: {
+                    Text(verbatim: "Debug").roomText(.caption).foregroundStyle(RoomColor.inkMuted)
+                }
+                .listRowBackground(RoomColor.bgSurface)
+                #endif
             }
             .foregroundStyle(RoomColor.ink)
             .tint(RoomColor.primaryStrong)

@@ -121,6 +121,7 @@ editor_room/
 10. **수익화와 출시**: Pro 구매·복원, 광고 배너, 동의 화면, App Store 제출 준비('유료 출시 준비' 문서의 체크리스트)
     - 10-1 Pro 구매·복원: 2026-12-08 구현(StoreKit 2, 시스템 `ProductView`, 설정의 '광고 제거')
     - 10-2 광고 배너·동의: 2026-12-08 구현. Google Mobile Ads 13.13.0, UMP 3.1.0. 추적 허용(ATT) 팝업 없이 비맞춤 광고만 요청하고, 배너는 파일 목록 아래 막대 위에 하나만 둬요. EEA 등에서는 설정에 '개인정보 옵션'이 생겨요.
+    - 10-3 출시 준비 파일: 2026-12-08 작성. `EditoRoom/Resources/PrivacyInfo.xcprivacy`(앱 자체는 수집·추적 없음, UserDefaults·파일 시각 API 사유), `docs/release/`에 개인정보 라벨 초안, 개인정보 처리방침·지원 페이지(한·영), 스토어 문구, 스크린샷 초안(iPhone 6.9형, iPad 13형)
     - 출시 전: 빌드 설정 `ADMOB_APP_ID`·`ADMOB_BANNER_ID`(지금은 Google 테스트 ID)를 AdMob에서 만든 실제 값으로 바꾸고, AdMob 콘솔에서 동의 메시지(GDPR)를 게시해요.
 
 ## Claude Code 작업 방식
@@ -149,6 +150,8 @@ editor_room/
 - [x] 앱 아이콘(디자인 시스템 색으로)
 - [ ] Apple Developer 개인 가입, 인증서와 프로비저닝
 - [ ] TestFlight 내부 테스트
+- [x] 개인정보 라벨의 기기 ID '추적' 여부 결정: 아니요(`docs/release/privacy-label.md`)
+- [ ] 처리방침·지원 페이지의 운영자·이메일·도메인 채워서 게시
 - [x] 오픈소스 라이선스 화면(Pretendard·JetBrains Mono는 SIL OFL 1.1, Runestone 등은 MIT)
 
 **열린 결정**

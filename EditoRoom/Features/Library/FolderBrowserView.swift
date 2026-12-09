@@ -18,34 +18,32 @@ struct FolderBrowserView: View {
     }
 
     var body: some View {
-        ScrollView {
+        List {
             if loaded, items.isEmpty {
                 EmptyState(systemName: failed ? "lock" : "folder",
                            title: failed ? "폴더를 읽을 수 없어요" : "빈 폴더예요",
                            message: failed ? "파일 앱에서 폴더를 다시 골라 주세요." : nil)
                     .padding(.top, RoomSpace.space6 * 2)
+                    .frame(maxWidth: .infinity)
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(RoomColor.bgApp)
             } else {
-                LazyVStack(spacing: 0) {
-                    ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-                        Button {
-                            navigator.openInFolder(item.url, folder.url)
-                        } label: {
-                            LibraryRow(name: item.name, kind: FileKind.detect(fileName: item.name),
-                                       isFolder: item.isFolder, meta: item.meta)
-                        }
-                        .buttonStyle(RowButtonStyle())
-                        if index < items.count - 1 {
-                            Rectangle().fill(RoomColor.border).frame(height: RoomStroke.hair)
-                                .padding(.leading, RoomSpace.space4 + 40 + RoomSpace.space3)
-                        }
+                ForEach(items) { item in
+                    Button {
+                        navigator.openInFolder(item.url, folder.url)
+                    } label: {
+                        LibraryRow(name: item.name, kind: FileKind.detect(fileName: item.name),
+                                   isFolder: item.isFolder, meta: item.meta)
                     }
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(RoomColor.bgApp)
+                    .listRowSeparatorTint(RoomColor.border)
+                    .listRowSeparator(.hidden, edges: .top)
                 }
-                .background(RoomColor.bgSurface)
-                .clipShape(RoundedRectangle(cornerRadius: RoomRadius.md))
-                .overlay(RoundedRectangle(cornerRadius: RoomRadius.md).strokeBorder(RoomColor.border, lineWidth: RoomStroke.hair))
-                .padding(RoomSpace.space4)
             }
         }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
         .background(RoomColor.bgApp)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
