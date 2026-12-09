@@ -20,7 +20,6 @@ struct LibraryView<Accessory: View>: View {
     @State private var isImportingFile = false
     @State private var isImportingFolder = false
     @State private var newDocument: URL?
-    @State private var backedUp: Set<UUID> = []
 
     private var items: [RecentFile] { library.recent.filtered(filter, query: query) }
 
@@ -53,7 +52,6 @@ struct LibraryView<Accessory: View>: View {
         .background(RoomColor.bgApp)
         .toolbar(.hidden, for: .navigationBar)
         .safeAreaInset(edge: .bottom) { bottomBar }
-        .onAppear { refreshBackups() }
         .fileMover(isPresented: Binding(get: { newDocument != nil }, set: { if !$0 { newDocument = nil } }),
                    file: newDocument) { result in
             if case .success(let url) = result { navigator.openURL(url) }
@@ -103,7 +101,7 @@ struct LibraryView<Accessory: View>: View {
                 navigator.openRecent(file.id)
             } label: {
                 LibraryRow(name: file.name, kind: file.kind, isFolder: file.isFolder,
-                           meta: meta(for: file), isEdited: backedUp.contains(file.id), isFavorite: file.isFavorite)
+                           meta: meta(for: file), isEdited: backups.ids.contains(file.id), isFavorite: file.isFavorite)
             }
             .listRowInsets(EdgeInsets())
             .listRowBackground(RoomColor.bgApp)
@@ -199,10 +197,6 @@ struct LibraryView<Accessory: View>: View {
             MetaFormat.time(file.openedAt),
             file.size.map(MetaFormat.size),
         ])
-    }
-
-    private func refreshBackups() {
-        backedUp = Set(backups.all().map(\.id))
     }
 }
 

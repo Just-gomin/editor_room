@@ -1,3 +1,4 @@
+import Observation
 import XCTest
 @testable import EditoRoomCore
 
@@ -77,6 +78,34 @@ final class LibraryTests: XCTestCase {
         XCTAssertNil(store.load(record.id))
     }
 
+    /// 목록의 저장 안 됨 점은 ids를 봐요. 저장·삭제를 바로 따라가야 해요.
+    func testBackupStoreIDsFollowSaveAndRemove() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let store = BackupStore(directory: dir)
+        XCTAssertTrue(store.ids.isEmpty)
+        let record = BackupRecord(id: UUID(), name: "a.md", text: "편집 중", encoding: .utf8, lineEnding: .lf, bookmark: nil, savedAt: Date())
+        try store.save(record)
+        XCTAssertEqual(store.ids, [record.id])
+        // 다시 실행했을 때처럼 새로 만들어도 폴더에 있는 백업을 읽어 와요.
+        XCTAssertEqual(BackupStore(directory: dir).ids, [record.id])
+        store.remove(record.id)
+        XCTAssertTrue(store.ids.isEmpty)
+        XCTAssertTrue(BackupStore(directory: dir).ids.isEmpty)
+    }
+
+    func testBackupStoreIDsChangeIsObserved() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let store = BackupStore(directory: dir)
+        let record = BackupRecord(id: UUID(), name: "a.md", text: "편집 중", encoding: .utf8, lineEnding: .lf, bookmark: nil, savedAt: Date())
+        try store.save(record)
+        let changed = ChangeFlag()
+        withObservationTracking { _ = store.ids } onChange: { changed.value = true }
+        store.remove(record.id)
+        XCTAssertTrue(changed.value)
+    }
+
     func testMetaFormat() {
         XCTAssertEqual(MetaFormat.size(2458), "2.4KB")
         XCTAssertEqual(MetaFormat.size(3_250_000), "3.1MB")
@@ -92,4 +121,9 @@ final class LibraryTests: XCTestCase {
         XCTAssertEqual(MetaFormat.time(today, now: now, calendar: calendar, locale: ko), "오후 2:02")
         XCTAssertEqual(MetaFormat.time(wednesday, now: now, calendar: calendar, locale: ko), "수요일")
     }
+}
+
+/// onChange 클로저(@Sendable)에서 바꿀 수 있는 표시. 테스트 안에서 한 스레드로만 써요.
+private final class ChangeFlag: @unchecked Sendable {
+    var value = false
 }
