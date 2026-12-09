@@ -58,6 +58,7 @@ docs/PLAN.md               개발 계획서
 
 - 색은 `RoomColor`, 글자는 `.roomText(RoomTextStyle.body)`, 간격 `RoomSpace`, 반경 `RoomRadius`, 선 굵기 `RoomStroke`, 그림자 `.roomShadow(RoomShadow.page)`만 쓴다. 뷰에 hex 색이나 숫자 글자 크기를 직접 쓰지 않는다.
 - 글자 크기와 선 굵기는 모두 짝수 정수(pt). 아이콘 선 2, 구분선 2, 캐럿·포커스 2, 굵은 막대 4.
+  - 예외: 파일 목록처럼 시스템 `List`(plain)로 그린 목록의 행 구분선은 시스템 굵기를 그대로 써요(색만 `RoomColor.border`). 카드 테두리로 감싸지 않아요.
 - 아이콘은 SF Symbols를 쓰되 굵기를 `.medium` 이하로 맞추고, 시안에 없는 아이콘은 사용자에게 묻는다.
 - 터치 대상은 최소 44×44.
 - `primary`를 글자로 쓸 때: 흰 바탕에서는 `primary`, 크림·회색·선택 바탕에서는 `primaryStrong`.
