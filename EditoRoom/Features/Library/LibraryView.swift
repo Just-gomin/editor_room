@@ -25,8 +25,9 @@ struct LibraryView<Accessory: View>: View {
     private var items: [RecentFile] { library.recent.filtered(filter, query: query) }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: RoomSpace.space3) {
+        // 파일 앱·메일처럼 시스템 목록(plain)에 행을 펼쳐요. 제목·검색·필터도 목록 안의 줄이라 함께 스크롤돼요.
+        List {
+            Group {
                 header
                 SearchField(text: $query)
                 filters
@@ -38,12 +39,16 @@ struct LibraryView<Accessory: View>: View {
                         .foregroundStyle(RoomColor.inkMuted)
                         .padding(.top, RoomSpace.space2)
                         .accessibilityAddTraits(.isHeader)
-                    list
                 }
             }
-            .padding(.horizontal, RoomSpace.space4)
-            .padding(.bottom, RoomSpace.space6)
+            .listRowSeparator(.hidden)
+            .listRowBackground(RoomColor.bgApp)
+            .listRowInsets(EdgeInsets(top: RoomSpace.space3, leading: RoomSpace.space4, bottom: 0, trailing: RoomSpace.space4))
+            rows
         }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .environment(\.defaultMinListRowHeight, 0)
         .scrollDismissesKeyboard(.immediately)
         .background(RoomColor.bgApp)
         .toolbar(.hidden, for: .navigationBar)
@@ -92,37 +97,46 @@ struct LibraryView<Accessory: View>: View {
         .scrollClipDisabled()
     }
 
-    private var list: some View {
-        LazyVStack(spacing: 0) {
-            ForEach(Array(items.enumerated()), id: \.element.id) { index, file in
+    private var rows: some View {
+        ForEach(items) { file in
+            Button {
+                navigator.openRecent(file.id)
+            } label: {
+                LibraryRow(name: file.name, kind: file.kind, isFolder: file.isFolder,
+                           meta: meta(for: file), isEdited: backedUp.contains(file.id), isFavorite: file.isFavorite)
+            }
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(RoomColor.bgApp)
+            .listRowSeparatorTint(RoomColor.border)
+            .swipeActions(edge: .leading) {
                 Button {
-                    navigator.openRecent(file.id)
+                    library.toggleFavorite(file.id)
                 } label: {
-                    LibraryRow(name: file.name, kind: file.kind, isFolder: file.isFolder,
-                               meta: meta(for: file), isEdited: backedUp.contains(file.id), isFavorite: file.isFavorite)
+                    Label(file.isFavorite ? "즐겨찾기 해제" : "즐겨찾기", systemImage: file.isFavorite ? "star.slash" : "star")
                 }
-                .buttonStyle(RowButtonStyle())
-                .contextMenu {
-                    Button {
-                        library.toggleFavorite(file.id)
-                    } label: {
-                        Label(file.isFavorite ? "즐겨찾기 해제" : "즐겨찾기", systemImage: file.isFavorite ? "star.slash" : "star")
-                    }
-                    Button(role: .destructive) {
-                        library.remove(file.id)
-                    } label: {
-                        Label("목록에서 지우기", systemImage: "minus.circle")
-                    }
+                .tint(RoomColor.wood)
+            }
+            .swipeActions(edge: .trailing) {
+                Button(role: .destructive) {
+                    library.remove(file.id)
+                } label: {
+                    Label("목록에서 지우기", systemImage: "minus.circle")
                 }
-                if index < items.count - 1 {
-                    Rectangle().fill(RoomColor.border).frame(height: RoomStroke.hair)
-                        .padding(.leading, RoomSpace.space4 + 40 + RoomSpace.space3)
+                .tint(RoomColor.danger)
+            }
+            .contextMenu {
+                Button {
+                    library.toggleFavorite(file.id)
+                } label: {
+                    Label(file.isFavorite ? "즐겨찾기 해제" : "즐겨찾기", systemImage: file.isFavorite ? "star.slash" : "star")
+                }
+                Button(role: .destructive) {
+                    library.remove(file.id)
+                } label: {
+                    Label("목록에서 지우기", systemImage: "minus.circle")
                 }
             }
         }
-        .background(RoomColor.bgSurface)
-        .clipShape(RoundedRectangle(cornerRadius: RoomRadius.md))
-        .overlay(RoundedRectangle(cornerRadius: RoomRadius.md).strokeBorder(RoomColor.border, lineWidth: RoomStroke.hair))
     }
 
     @ViewBuilder
@@ -262,6 +276,8 @@ struct LibraryRow: View {
                     .foregroundStyle(RoomColor.inkMuted)
                     .lineLimit(1)
             }
+            // 목록 구분선을 이름이 시작하는 곳에 맞춰요.
+            .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
             Spacer(minLength: 0)
             if isFavorite {
                 RoomIcon(name: "star.fill", style: .caption)
@@ -272,15 +288,10 @@ struct LibraryRow: View {
         }
         .padding(.horizontal, RoomSpace.space4)
         .frame(minHeight: 52)
+        // 구분선은 파일 앱·메일처럼 오른쪽 끝까지 그어요.
+        .alignmentGuide(.listRowSeparatorTrailing) { $0[.trailing] }
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-    }
-}
-
-struct RowButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .background(configuration.isPressed ? RoomColor.bgSunken : RoomColor.bgSurface)
     }
 }
 
