@@ -39,7 +39,7 @@ struct AdBanner: View {
                     .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
                     if width > 0 {
                         Spacer().frame(height: RoomSpace.space2)
-                        let size = currentOrientationAnchoredAdaptiveBanner(width: width)
+                        let size = largeAnchoredAdaptiveBanner(width: width)
                         BannerAdView(unitID: ads.bannerUnitID, size: size) { failed = !$0 }
                             .frame(width: min(size.size.width, width), height: size.size.height)
                             .clipped()
