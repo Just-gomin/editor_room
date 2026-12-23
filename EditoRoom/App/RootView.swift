@@ -62,6 +62,7 @@ struct RouteView: View {
             case .markdown: MarkdownScreen(file: file)
             case .html: HTMLScreen(file: file)
             case .code, .text: CodeScreen(file: file)
+            case .pdf: PDFScreen(file: file)
             case .image: ImageScreen(file: file)
             case .video: VideoScreen(file: file)
             case .unknown: UnsupportedScreen(file: file)

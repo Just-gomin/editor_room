@@ -29,7 +29,7 @@ editoroom(편집실)은 마크다운·HTML·소스 코드를 열어 보고 바�
 - 클라우드 동기화와 계정(파일 앱의 iCloud Drive는 그대로 열 수 있음)
 - 사진·영상 편집(자르기, 필터, 트리밍)
 - 플러그인, 확장 기능
-- PDF, Office 문서
+- Office 문서
 - Android(iOS 출시 뒤 별도 프로젝트), macOS, Windows, 웹
 
 ## 기술 검증
@@ -123,6 +123,9 @@ editor_room/
     - 10-2 광고 배너·동의: 2026-12-08 구현. Google Mobile Ads 13.13.0, UMP 3.1.0. 추적 허용(ATT) 팝업 없이 비맞춤 광고만 요청하고, 배너는 파일 목록 아래 막대 위에 하나만 둬요. EEA 등에서는 설정에 '개인정보 옵션'이 생겨요.
     - 10-3 출시 준비 파일: 2026-12-08 작성. `EditoRoom/Resources/PrivacyInfo.xcprivacy`(앱 자체는 수집·추적 없음, UserDefaults·파일 시각 API 사유), `docs/release/`에 개인정보 라벨 초안, 개인정보 처리방침·지원 페이지(한·영), 스토어 문구, 스크린샷 초안(iPhone 6.9형, iPad 13형)
     - 출시 전: 빌드 설정 `ADMOB_APP_ID`·`ADMOB_BANNER_ID`(지금은 Google 테스트 ID)를 AdMob에서 만든 실제 값으로 바꾸고, AdMob 콘솔에서 동의 메시지(GDPR)를 게시해요.
+11. **파일 형식 확장**(2026-12-23 결정): 앱 크기를 늘리지 않게 외부 패키지 없이 시스템 프레임워크만 써요. PDF는 처음 계획에서 뺐다가 넣었어요.
+    - 11-1 폴더 정렬: 이름·종류
+    - 11-2 PDF: PDFKit 보기, 시스템 찾기 막대로 검색, 비밀번호로 잠긴 파일 열기
 
 ## Claude Code 작업 방식
 

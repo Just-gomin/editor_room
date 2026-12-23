@@ -1,6 +1,22 @@
 {
   "sourceLanguage": "ko",
   "strings": {
+    "%lld / %lld쪽": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page %lld of %lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld쪽"
+          }
+        }
+      }
+    },
     "%lldpt": {
       "localizations": {
         "en": {
@@ -829,6 +845,70 @@
         }
       }
     },
+    "비밀번호": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비밀번호"
+          }
+        }
+      }
+    },
+    "비밀번호 입력": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter Password"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비밀번호 입력"
+          }
+        }
+      }
+    },
+    "비밀번호가 맞지 않아요. 다시 입력해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That password didn't work. Try again."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비밀번호가 맞지 않아요. 다시 입력해 주세요."
+          }
+        }
+      }
+    },
+    "비밀번호로 잠긴 PDF예요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This PDF is password-protected"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비밀번호로 잠긴 PDF예요"
+          }
+        }
+      }
+    },
     "빈 폴더예요": {
       "localizations": {
         "en": {
@@ -1113,6 +1193,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "열 수 없어요"
+          }
+        }
+      }
+    },
+    "열기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "열기"
           }
         }
       }
@@ -1637,6 +1733,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "최근"
+          }
+        }
+      }
+    },
+    "취소": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "취소"
           }
         }
       }

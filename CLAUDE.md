@@ -38,6 +38,7 @@ EditoRoom/                 앱 타깃 (iOS 17+, iPhone·iPad)
     Markdown/              보기, 편집, 서식 툴바
     Code/                  문법 강조 보기·편집, 찾기·바꾸기
     HTML/                  소스+미리보기(WKWebView)
+    PDF/                   보기·찾기(PDFKit)
     Image/                 확대, 회전, 같은 폴더 넘기기
     Video/                 재생(AVKit), 정보
   Monetization/            StoreKit 2(Pro 구매·복원), 광고 배너, 동의(UMP·ATT)
