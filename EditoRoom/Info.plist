@@ -29,6 +29,10 @@
 				<string>public.css</string>
 				<string>public.xml</string>
 				<string>public.yaml</string>
+				<string>public.rtf</string>
+				<string>public.comma-separated-values-text</string>
+				<string>public.tab-separated-values-text</string>
+				<string>public.log</string>
 			</array>
 		</dict>
 		<dict>

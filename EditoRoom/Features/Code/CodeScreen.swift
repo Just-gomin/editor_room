@@ -2,7 +2,7 @@ import EditoRoomCore
 import SwiftUI
 import UIKit
 
-/// 소스 코드 보기·편집(일반 텍스트 파일도 여기서 열어요)
+/// 소스 코드 보기·편집(일반 텍스트 파일도 여기서 열어요). csv·json·rtf는 보기와 소스를 오가요.
 struct CodeScreen: View {
     let file: OpenedFile
 
@@ -26,20 +26,28 @@ private struct CodeContent: View {
     @State private var column = 1
     @State private var copied = false
     @State private var editor = EditorController()
+    @State private var showsPreview = true
 
     private var currentLanguage: CodeLanguage { language ?? model.kind.language ?? .plain }
+    private var preview: DataPreview? { DataPreview(fileName: file.name) }
+    private var isPreviewing: Bool { preview != nil && showsPreview }
     private var editorScheme: ColorScheme { schemeOverride ?? systemScheme }
 
     var body: some View {
         VStack(spacing: 0) {
             chips
-            SourceEditor(text: $model.text, syntax: currentLanguage == .plain ? .plain : .code(currentLanguage),
-                         isEditable: isEditing, wrapsLines: settings.codeWrapsLines, style: .code,
-                         controller: editor) { line, column in
-                self.line = line
-                self.column = column
+            if let preview, showsPreview {
+                DataPreviewView(preview: preview, model: model)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                SourceEditor(text: $model.text, syntax: currentLanguage == .plain ? .plain : .code(currentLanguage),
+                             isEditable: isEditing, wrapsLines: settings.codeWrapsLines, style: .code,
+                             controller: editor) { line, column in
+                    self.line = line
+                    self.column = column
+                }
+                .environment(\.colorScheme, editorScheme)
             }
-            .environment(\.colorScheme, editorScheme)
             footer
         }
         .overlay(alignment: .bottom) {
@@ -61,11 +69,13 @@ private struct CodeContent: View {
                 TitleBlock(title: file.name, meta: meta.0, metaColor: meta.1, isEdited: model.isDirty)
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
-                if isEditing, model.isDirty {
+                if isEditing || preview != nil, model.isDirty {
                     SaveButton(model: model)
                 }
-                IconButton(systemName: "magnifyingglass", label: "찾기") { editor.find() }
-                    .keyboardShortcut("f")
+                if !isPreviewing {
+                    IconButton(systemName: "magnifyingglass", label: "찾기") { editor.find() }
+                        .keyboardShortcut("f")
+                }
                 if isEditing {
                     Button("완료") {
                         editor.endEditing()
@@ -78,7 +88,9 @@ private struct CodeContent: View {
                 } else {
                     IconButton(systemName: "pencil", label: "편집") {
                         isEditing = true
-                        editor.focus()
+                        showsPreview = false
+                        // 보기에서 넘어오면 편집기가 만들어진 다음에 커서를 둬요.
+                        Task { editor.focus() }
                     }
                     .keyboardShortcut("e")
                     IconButton(systemName: "doc.on.doc", label: "복사") { copyAll() }
@@ -90,50 +102,65 @@ private struct CodeContent: View {
     private var chips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: RoomSpace.space2) {
-                Menu {
-                    Picker(selection: Binding(get: { currentLanguage }, set: { language = $0 })) {
-                        ForEach(CodeLanguage.allCases, id: \.self) { item in
-                            Text(verbatim: item.displayName).tag(item)
-                        }
-                    } label: {
-                        Text("언어")
-                    }
-                } label: {
-                    RoomChip(title: Text(verbatim: currentLanguage.displayName)) {
-                        Circle()
-                            .fill(FileBadge.color(model.kind == .text ? .muted : FileKind.code(currentLanguage).badgeTone(fileName: file.name)))
-                            .frame(width: 8, height: 8)
-                    }
+                if preview != nil {
+                    RoomSegmented(options: [(true, "보기"), (false, "소스")], selection: Binding(
+                        get: { showsPreview },
+                        set: { showsPreview = $0; if $0 { editor.endEditing(); isEditing = false } }
+                    ))
+                    .fixedSize()
                 }
-                .accessibilityLabel(Text("언어: \(currentLanguage.displayName)"))
-
-                Button {
-                    settings.codeWrapsLines.toggle()
-                } label: {
-                    RoomChip(title: Text(settings.codeWrapsLines ? "줄바꿈 켬" : "줄바꿈 끔")) {
-                        RoomIcon(name: "arrow.turn.down.left", style: .caption)
-                    }
-                }
-                .buttonStyle(.plain)
-
-                Button {
-                    schemeOverride = editorScheme == .dark ? .light : .dark
-                } label: {
-                    RoomChip(title: Text(editorScheme == .dark ? "다크" : "라이트")) {
-                        RoomIcon(name: editorScheme == .dark ? "moon" : "sun.max", style: .caption)
-                    }
-                }
-                .buttonStyle(.plain)
+                if !isPreviewing { sourceChips }
             }
+            .frame(minHeight: 44)
             .padding(.horizontal, RoomSpace.space4)
         }
         .roomBar(edge: .top)
     }
 
+    @ViewBuilder
+    private var sourceChips: some View {
+        Menu {
+            Picker(selection: Binding(get: { currentLanguage }, set: { language = $0 })) {
+                ForEach(CodeLanguage.allCases, id: \.self) { item in
+                    Text(verbatim: item.displayName).tag(item)
+                }
+            } label: {
+                Text("언어")
+            }
+        } label: {
+            RoomChip(title: Text(verbatim: currentLanguage.displayName)) {
+                Circle()
+                    .fill(FileBadge.color(model.kind == .text ? .muted : FileKind.code(currentLanguage).badgeTone(fileName: file.name)))
+                    .frame(width: 8, height: 8)
+            }
+        }
+        .accessibilityLabel(Text("언어: \(currentLanguage.displayName)"))
+
+        Button {
+            settings.codeWrapsLines.toggle()
+        } label: {
+            RoomChip(title: Text(settings.codeWrapsLines ? "줄바꿈 켬" : "줄바꿈 끔")) {
+                RoomIcon(name: "arrow.turn.down.left", style: .caption)
+            }
+        }
+        .buttonStyle(.plain)
+
+        Button {
+            schemeOverride = editorScheme == .dark ? .light : .dark
+        } label: {
+            RoomChip(title: Text(editorScheme == .dark ? "다크" : "라이트")) {
+                RoomIcon(name: editorScheme == .dark ? "moon" : "sun.max", style: .caption)
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
     private var footer: some View {
         HStack(spacing: RoomSpace.space3) {
-            Text("\(line)행 · \(column)열")
-                .monospacedDigit()
+            if !isPreviewing {
+                Text("\(line)행 · \(column)열")
+                    .monospacedDigit()
+            }
             Text(verbatim: model.document.encoding.label)
             Text(verbatim: model.document.lineEnding.label)
             Spacer(minLength: 0)

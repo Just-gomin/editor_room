@@ -36,7 +36,7 @@ EditoRoom/                 앱 타깃 (iOS 17+, iPhone·iPad)
   Features/
     Library/               최근 파일, 필터, 검색, 파일 열기
     Markdown/              보기, 편집, 서식 툴바
-    Code/                  문법 강조 보기·편집, 찾기·바꾸기
+    Code/                  문법 강조 보기·편집, 찾기·바꾸기, csv·json·rtf 보기
     HTML/                  소스+미리보기(WKWebView)
     PDF/                   보기·찾기(PDFKit)
     Image/                 확대, 회전, 같은 폴더 넘기기
