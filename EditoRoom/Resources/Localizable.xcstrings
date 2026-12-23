@@ -669,6 +669,22 @@
         }
       }
     },
+    "미디어": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "미디어"
+          }
+        }
+      }
+    },
     "미리보기": {
       "localizations": {
         "en": {
@@ -937,22 +953,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "사용 중"
-          }
-        }
-      }
-    },
-    "사진·영상": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Photos & videos"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "사진·영상"
           }
         }
       }

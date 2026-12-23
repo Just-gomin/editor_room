@@ -13,8 +13,8 @@ final class FolderListingTests: XCTestCase {
     }
 
     func testKindSortGroupsThenUsesName() {
-        XCTAssertEqual(sort(["b.mov", "2.png", "main.swift", "10.png", "zip.zip", "notes.txt", "a.py", "index.html", "guide.pdf", "README.md", "src/"], by: .kind),
-                       ["src/", "README.md", "index.html", "notes.txt", "guide.pdf", "a.py", "main.swift", "2.png", "10.png", "b.mov", "zip.zip"])
+        XCTAssertEqual(sort(["a.mp3", "b.mov", "2.png", "main.swift", "10.png", "zip.zip", "notes.txt", "a.py", "index.html", "guide.pdf", "README.md", "src/"], by: .kind),
+                       ["src/", "README.md", "index.html", "notes.txt", "guide.pdf", "a.py", "main.swift", "2.png", "10.png", "b.mov", "a.mp3", "zip.zip"])
     }
 
     func testKindSortIgnoresExtensionCase() {

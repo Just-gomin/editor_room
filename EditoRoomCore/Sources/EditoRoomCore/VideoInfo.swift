@@ -1,6 +1,6 @@
 import Foundation
 
-/// 영상 파일에서 읽은 값. 읽기(AVFoundation)는 앱이 하고, 여기서는 보여 줄 글자로 정리만 해요.
+/// 영상·오디오 파일에서 읽은 값. 읽기(AVFoundation)는 앱이 하고, 여기서는 보여 줄 글자로 정리만 해요.
 public struct VideoInfo: Equatable, Sendable {
     public var duration: Double?
     /// 트랙의 원래 크기(회전 전).
@@ -105,7 +105,8 @@ public struct VideoInfo: Equatable, Sendable {
     }
 
     /// 보여 줄 행. 값이 없는 행은 빼요. 자막은 없으면 `nil` 대신 빈 문자열로 남겨 '없음'을 보이게 해요.
-    public func rows(dateText: (Date) -> String) -> [(field: Field, value: String)] {
+    /// 오디오는 자막이 없으니 `includesSubtitles`를 꺼요.
+    public func rows(includesSubtitles: Bool = true, dateText: (Date) -> String) -> [(field: Field, value: String)] {
         var rows: [(Field, String?)] = [
             (.duration, duration.map(MetaFormat.duration)),
             (.resolution, resolution),
@@ -114,7 +115,7 @@ public struct VideoInfo: Equatable, Sendable {
             (.size, fileSize.map(MetaFormat.size)),
             (.created, createdAt.map(dateText)),
         ]
-        rows.append((.subtitles, subtitleLanguages.joined(separator: ", ")))
+        if includesSubtitles { rows.append((.subtitles, subtitleLanguages.joined(separator: ", "))) }
         return rows.compactMap { field, value in value.map { (field, $0) } }
     }
 

@@ -12,6 +12,9 @@ final class FileKindTests: XCTestCase {
         XCTAssertEqual(FileKind.detect(fileName: "notes.txt"), .text)
         XCTAssertEqual(FileKind.detect(fileName: "guide.PDF"), .pdf)
         XCTAssertEqual(FileKind.detect(fileName: "Makefile"), .text)
+        for name in ["memo.m4a", "song.MP3", "a.wav", "a.aac", "a.aif", "a.aiff"] {
+            XCTAssertEqual(FileKind.detect(fileName: name), .audio, name)
+        }
         XCTAssertEqual(FileKind.detect(fileName: "archive.zip"), .unknown)
     }
 
@@ -25,6 +28,8 @@ final class FileKindTests: XCTestCase {
         XCTAssertEqual(FileKind.markdown.category, .document)
         XCTAssertEqual(FileKind.code(.go).category, .code)
         XCTAssertEqual(FileKind.video.category, .media)
+        XCTAssertEqual(FileKind.audio.category, .media)
+        XCTAssertFalse(FileKind.audio.isText)
         XCTAssertTrue(FileKind.html.isText)
         XCTAssertFalse(FileKind.image.isText)
         XCTAssertEqual(FileKind.pdf.category, .document)
