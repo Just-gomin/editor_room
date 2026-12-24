@@ -118,21 +118,6 @@ public enum FileKind: Hashable, Codable, Sendable {
         }
     }
 
-    /// 종류순 정렬에서 앞에 오는 순서
-    var sortRank: Int {
-        switch self {
-        case .markdown: 0
-        case .html: 1
-        case .text: 2
-        case .pdf: 3
-        case .code: 4
-        case .image: 5
-        case .video: 6
-        case .audio: 7
-        case .unknown: 8
-        }
-    }
-
     /// 문법 강조에 쓸 언어
     public var language: CodeLanguage? {
         if case .code(let language) = self { return language }

@@ -35,7 +35,13 @@ final class AppSettings {
     var autosave: Bool { didSet { defaults.set(autosave, forKey: "autosave") } }
     var documentFontSize: Int { didSet { defaults.set(documentFontSize, forKey: "documentFontSize") } }
     var codeWrapsLines: Bool { didSet { defaults.set(codeWrapsLines, forKey: "codeWrapsLines") } }
-    var folderSort: FolderSort { didSet { defaults.set(folderSort.rawValue, forKey: "folderSort") } }
+    /// 모든 폴더에 같이 쓰는 정렬
+    var folderSort: FolderSort {
+        didSet {
+            defaults.set(folderSort.key.rawValue, forKey: "folderSort")
+            defaults.set(folderSort.isReversed, forKey: "folderSortReversed")
+        }
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -44,6 +50,8 @@ final class AppSettings {
         let size = defaults.integer(forKey: "documentFontSize")
         documentFontSize = Self.fontSizes.contains(size) ? size : 16
         codeWrapsLines = defaults.bool(forKey: "codeWrapsLines")
-        folderSort = FolderSort(rawValue: defaults.string(forKey: "folderSort") ?? "") ?? .name
+        // 없어진 기준(예전 '종류')이 저장돼 있으면 이름순으로 돌아가요.
+        folderSort = FolderSort.Key(rawValue: defaults.string(forKey: "folderSort") ?? "")
+            .map { FolderSort(key: $0, isReversed: defaults.bool(forKey: "folderSortReversed")) } ?? FolderSort()
     }
 }
