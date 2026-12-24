@@ -17,6 +17,8 @@ struct PlayerView: UIViewControllerRepresentable {
         controller.view.backgroundColor = .clear
         controller.delegate = context.coordinator
         if isAudio, let overlay = controller.contentOverlayView {
+            // 시스템이 가운데에 그리는 QuickTime 그림을 덮어요. 재생 컨트롤은 이 위에 그려져요.
+            overlay.backgroundColor = UIColor(RoomColor.bgMedia)
             let artwork = UIHostingController(rootView: AudioArtwork()).view!
             artwork.backgroundColor = .clear
             artwork.translatesAutoresizingMaskIntoConstraints = false
