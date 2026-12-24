@@ -1,3 +1,4 @@
+import EditoRoomCore
 import Observation
 import SwiftUI
 
@@ -34,6 +35,7 @@ final class AppSettings {
     var autosave: Bool { didSet { defaults.set(autosave, forKey: "autosave") } }
     var documentFontSize: Int { didSet { defaults.set(documentFontSize, forKey: "documentFontSize") } }
     var codeWrapsLines: Bool { didSet { defaults.set(codeWrapsLines, forKey: "codeWrapsLines") } }
+    var folderSort: FolderSort { didSet { defaults.set(folderSort.rawValue, forKey: "folderSort") } }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -42,5 +44,6 @@ final class AppSettings {
         let size = defaults.integer(forKey: "documentFontSize")
         documentFontSize = Self.fontSizes.contains(size) ? size : 16
         codeWrapsLines = defaults.bool(forKey: "codeWrapsLines")
+        folderSort = FolderSort(rawValue: defaults.string(forKey: "folderSort") ?? "") ?? .name
     }
 }
