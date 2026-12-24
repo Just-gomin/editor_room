@@ -22,7 +22,8 @@ struct PDFScreen: View {
             case .loading:
                 ProgressView().tint(RoomColor.primary)
             case .ready:
-                if let reader { PDFPages(reader: reader).ignoresSafeArea(edges: .bottom) }
+                // 홈 인디케이터 아래까지만 채워요. 키보드는 피해야 찾은 글자가 가려지지 않아요.
+                if let reader { PDFPages(reader: reader).ignoresSafeArea(.container, edges: .bottom) }
             case .locked:
                 VStack(spacing: RoomSpace.space4) {
                     EmptyState(systemName: "lock", title: "비밀번호로 잠긴 PDF예요",
@@ -36,7 +37,8 @@ struct PDFScreen: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(RoomColor.bgSunken)
+        // 찾기 막대와 키보드 뒤도 같은 바탕으로 채워요.
+        .background { RoomColor.bgSunken.ignoresSafeArea() }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
