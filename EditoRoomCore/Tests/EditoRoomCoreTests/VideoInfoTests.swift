@@ -46,6 +46,9 @@ final class VideoInfoTests: XCTestCase {
         XCTAssertEqual(rows.map(\.field), [.duration, .resolution, .frameRate, .codec, .size, .subtitles])
         XCTAssertEqual(rows.map(\.value), ["1:24", "1920 × 1080", "30fps", "H.264 / AAC", "48MB", ""])
 
+        let audio = VideoInfo(duration: 84, audioCodec: "mp4a")
+        XCTAssertEqual(audio.rows(includesSubtitles: false) { _ in "" }.map(\.field), [.duration, .codec])
+
         let withSubs = VideoInfo(createdAt: Date(timeIntervalSince1970: 0), subtitleLanguages: ["ko", "en"])
         XCTAssertEqual(withSubs.rows { _ in "그날" }.map(\.value), ["그날", "ko, en"])
     }

@@ -2,7 +2,7 @@ import AVKit
 import EditoRoomCore
 import SwiftUI
 
-/// 영상 재생: 시스템 플레이어(탐색, 속도, 음량, 자막, 전체 화면, PiP)와 정보·구간.
+/// 영상·오디오 재생: 시스템 플레이어(탐색, 속도, 음량, 자막, 전체 화면, PiP)와 정보·구간.
 /// iPad 넓은 화면은 오른쪽에 정보 패널, iPhone은 정보 시트예요.
 struct VideoScreen: View {
     let file: OpenedFile
@@ -13,6 +13,7 @@ struct VideoScreen: View {
     @State private var info: VideoInfo?
     @State private var showsInfo = false
 
+    private var isAudio: Bool { file.kind == .audio }
     private var isWide: Bool { sizeClass == .regular }
     private var isFavorite: Bool { library.entry(forPath: file.url)?.isFavorite ?? false }
 
@@ -20,7 +21,7 @@ struct VideoScreen: View {
         HStack(spacing: 0) {
             Group {
                 if let session {
-                    PlayerView(session: session)
+                    PlayerView(session: session, isAudio: isAudio)
                 } else {
                     ProgressView().tint(RoomColor.inkMuted)
                 }
@@ -29,7 +30,7 @@ struct VideoScreen: View {
 
             if isWide {
                 Rectangle().fill(RoomColor.border).frame(width: RoomStroke.hair)
-                VideoInfoList(info: info, currentTime: session?.currentTime ?? 0) { session?.seek(to: $0) }
+                VideoInfoList(info: info, isAudio: isAudio, currentTime: session?.currentTime ?? 0) { session?.seek(to: $0) }
                     .frame(width: 260)
             }
         }
@@ -73,7 +74,7 @@ struct VideoScreen: View {
         }
         .sheet(isPresented: $showsInfo) {
             NavigationStack {
-                VideoInfoList(info: info, currentTime: session?.currentTime ?? 0, showsHeader: false) { time in
+                VideoInfoList(info: info, isAudio: isAudio, currentTime: session?.currentTime ?? 0, showsHeader: false) { time in
                     session?.seek(to: time)
                     showsInfo = false
                 }
@@ -83,7 +84,7 @@ struct VideoScreen: View {
             .presentationDetents([.medium, .large])
         }
         .task {
-            PlaybackSession.activateAudioSession()
+            PlaybackSession.activateAudioSession(isAudio: isAudio)
             let session = self.session ?? PlaybackSession(url: file.url)
             self.session = session
             session.screenDidAppear()
@@ -106,6 +107,7 @@ struct VideoScreen: View {
 /// 정보 표와 구간 목록. iPad 패널과 iPhone 시트가 같이 써요.
 private struct VideoInfoList: View {
     let info: VideoInfo?
+    var isAudio = false
     let currentTime: Double
     /// 시트는 제목이 이미 '정보'라서 머리글을 숨겨요.
     var showsHeader = true
@@ -115,7 +117,7 @@ private struct VideoInfoList: View {
         List {
             Section {
                 if let info {
-                    ForEach(info.rows(dateText: { $0.formatted(date: .abbreviated, time: .omitted) }), id: \.field) { row in
+                    ForEach(info.rows(includesSubtitles: !isAudio, dateText: { $0.formatted(date: .abbreviated, time: .omitted) }), id: \.field) { row in
                         LabeledContent {
                             Text(verbatim: row.value.isEmpty ? String(localized: "없음") : row.value)
                                 .roomText(.callout)
@@ -189,4 +191,9 @@ private struct VideoInfoList: View {
     VideoInfoList(info: VideoInfo(duration: 12, naturalWidth: 1920, naturalHeight: 1080, isRotatedQuarter: true,
                                   frameRate: 29.97, videoCodec: "hvc1", subtitleLanguages: ["한국어"]),
                   currentTime: 0) { _ in }
+}
+
+#Preview("오디오 정보") {
+    VideoInfoList(info: VideoInfo(duration: 184, audioCodec: "mp4a", fileSize: 2_944_000, createdAt: Date()),
+                  isAudio: true, currentTime: 0) { _ in }
 }

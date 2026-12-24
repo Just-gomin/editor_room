@@ -43,6 +43,7 @@
 				<string>com.adobe.pdf</string>
 				<string>public.image</string>
 				<string>public.movie</string>
+				<string>public.audio</string>
 			</array>
 		</dict>
 	</array>

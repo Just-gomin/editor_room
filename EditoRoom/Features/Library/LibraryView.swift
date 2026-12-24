@@ -206,7 +206,7 @@ extension LibraryFilter {
         case .all: "전체"
         case .documents: "문서"
         case .code: "코드"
-        case .media: "사진·영상"
+        case .media: "미디어"
         case .favorites: "즐겨찾기"
         }
     }

@@ -73,10 +73,12 @@ public enum FileKind: Hashable, Codable, Sendable {
     case pdf
     case image
     case video
+    case audio
     case unknown
 
     static let imageExtensions: Set<String> = ["png", "jpg", "jpeg", "heic", "heif", "gif", "webp", "tif", "tiff", "bmp"]
     static let videoExtensions: Set<String> = ["mp4", "mov", "m4v"]
+    static let audioExtensions: Set<String> = ["m4a", "mp3", "wav", "aac", "aif", "aiff"]
     static let textExtensions: Set<String> = ["txt", "text", "log", "csv", "tsv", "ini", "conf", "cfg", "env", "gitignore"]
 
     public static func detect(fileName: String) -> FileKind {
@@ -87,6 +89,7 @@ public enum FileKind: Hashable, Codable, Sendable {
         case "pdf": return .pdf
         case _ where imageExtensions.contains(ext): return .image
         case _ where videoExtensions.contains(ext): return .video
+        case _ where audioExtensions.contains(ext): return .audio
         case _ where textExtensions.contains(ext): return .text
         default:
             if let language = CodeLanguage.byExtension[ext] { return .code(language) }
@@ -102,7 +105,7 @@ public enum FileKind: Hashable, Codable, Sendable {
     public var isText: Bool {
         switch self {
         case .markdown, .html, .code, .text: true
-        case .pdf, .image, .video, .unknown: false
+        case .pdf, .image, .video, .audio, .unknown: false
         }
     }
 
@@ -110,7 +113,7 @@ public enum FileKind: Hashable, Codable, Sendable {
         switch self {
         case .markdown, .html, .text, .pdf: .document
         case .code: .code
-        case .image, .video: .media
+        case .image, .video, .audio: .media
         case .unknown: .other
         }
     }
@@ -125,7 +128,8 @@ public enum FileKind: Hashable, Codable, Sendable {
         case .code: 4
         case .image: 5
         case .video: 6
-        case .unknown: 7
+        case .audio: 7
+        case .unknown: 8
         }
     }
 
@@ -149,7 +153,7 @@ public enum FileKind: Hashable, Codable, Sendable {
         case .html: return .attr
         case .pdf: return .string
         case .image: return .primary
-        case .video: return .keyword
+        case .video, .audio: return .keyword
         case .text, .unknown: return .muted
         case .code(let language):
             switch language {

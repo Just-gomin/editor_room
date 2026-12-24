@@ -3,7 +3,7 @@ import AVKit
 import EditoRoomCore
 import Observation
 
-/// 영상 하나의 재생 상태. PiP로 화면을 떠나도 재생이 이어지도록 화면보다 오래 살 수 있어요.
+/// 영상·오디오 하나의 재생 상태. PiP로 화면을 떠나도 재생이 이어지도록 화면보다 오래 살 수 있어요.
 @MainActor
 @Observable
 final class PlaybackSession {
@@ -34,9 +34,9 @@ final class PlaybackSession {
     }
 
     /// 무음 스위치가 켜져 있어도 소리가 나고, PiP가 되도록 재생용 오디오 세션을 써요.
-    static func activateAudioSession() {
+    static func activateAudioSession(isAudio: Bool) {
         let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playback, mode: .moviePlayback)
+        try? session.setCategory(.playback, mode: isAudio ? .default : .moviePlayback)
         try? session.setActive(true)
     }
 
