@@ -109,6 +109,22 @@
         }
       }
     },
+    "folderSort.size": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "크기"
+          }
+        }
+      }
+    },
     "json 형식이 맞지 않아요": {
       "localizations": {
         "en": {
@@ -137,6 +153,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "json이 너무 커요"
+          }
+        }
+      }
+    },
+    "가나다순": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A to Z"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가나다순"
           }
         }
       }
@@ -633,6 +665,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "만든 날"
+          }
+        }
+      }
+    },
+    "만든 날짜": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date created"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "만든 날짜"
           }
         }
       }
@@ -1181,6 +1229,22 @@
         }
       }
     },
+    "순서": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Order"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "순서"
+          }
+        }
+      }
+    },
     "시스템 설정": {
       "localizations": {
         "en": {
@@ -1293,6 +1357,22 @@
         }
       }
     },
+    "역순": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z to A"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "역순"
+          }
+        }
+      }
+    },
     "열 수 없어요": {
       "localizations": {
         "en": {
@@ -1321,6 +1401,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "열기"
+          }
+        }
+      }
+    },
+    "오래된순": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oldest first"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오래된순"
           }
         }
       }
@@ -1517,6 +1613,22 @@
         }
       }
     },
+    "작은 것부터": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smallest first"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작은 것부터"
+          }
+        }
+      }
+    },
     "저장": {
       "localizations": {
         "en": {
@@ -1673,6 +1785,22 @@
         }
       }
     },
+    "정렬 기준": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort by"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정렬 기준"
+          }
+        }
+      }
+    },
     "정보": {
       "localizations": {
         "en": {
@@ -1701,22 +1829,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "제목"
-          }
-        }
-      }
-    },
-    "종류": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kind"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "종류"
           }
         }
       }
@@ -1865,6 +1977,38 @@
         }
       }
     },
+    "최근 열어본 날짜": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last opened"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근 열어본 날짜"
+          }
+        }
+      }
+    },
+    "최신순": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest first"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최신순"
+          }
+        }
+      }
+    },
     "취소": {
       "localizations": {
         "en": {
@@ -1957,6 +2101,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "크기"
+          }
+        }
+      }
+    },
+    "큰 것부터": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largest first"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "큰 것부터"
           }
         }
       }

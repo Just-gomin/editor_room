@@ -2,27 +2,60 @@ import XCTest
 @testable import EditoRoomCore
 
 final class FolderListingTests: XCTestCase {
-    private func sort(_ names: [String], by sort: FolderSort) -> [String] {
-        // 이름이 /로 끝나면 폴더로 봐요.
-        FolderListing.sorted(names, by: sort, name: { $0 }, isFolder: { $0.hasSuffix("/") })
+    private func day(_ value: Int) -> Date { Date(timeIntervalSinceReferenceDate: Double(value) * 86_400) }
+
+    private func names(_ items: [FolderItemInfo], _ key: FolderSort.Key, reversed: Bool = false) -> [String] {
+        FolderListing.sorted(items, by: FolderSort(key: key, isReversed: reversed)) { $0 }.map(\.name)
     }
 
     func testNameSortPutsFoldersFirstAndReadsNumbers() {
-        XCTAssertEqual(sort(["파일 10.md", "파일 1.png", "z/", "파일 2.md", "파일 3.mp4"], by: .name),
-                       ["z/", "파일 1.png", "파일 2.md", "파일 3.mp4", "파일 10.md"])
+        let items = ["파일 10.md", "파일 1.png", "파일 2.md"].map { FolderItemInfo(name: $0, isFolder: false) }
+            + ["나", "가"].map { FolderItemInfo(name: $0, isFolder: true) }
+        XCTAssertEqual(names(items, .name), ["가", "나", "파일 1.png", "파일 2.md", "파일 10.md"])
+        XCTAssertEqual(names(items, .name, reversed: true), ["나", "가", "파일 10.md", "파일 2.md", "파일 1.png"])
     }
 
-    func testKindSortGroupsThenUsesName() {
-        XCTAssertEqual(sort(["a.mp3", "b.mov", "2.png", "main.swift", "10.png", "zip.zip", "notes.txt", "a.py", "index.html", "guide.pdf", "README.md", "src/"], by: .kind),
-                       ["src/", "README.md", "index.html", "notes.txt", "guide.pdf", "a.py", "main.swift", "2.png", "10.png", "b.mov", "a.mp3", "zip.zip"])
+    func testDateSortsStartWithNewestAndKeepFoldersFirst() {
+        let items = [
+            FolderItemInfo(name: "a.md", isFolder: false, modifiedAt: day(1), createdAt: day(9)),
+            FolderItemInfo(name: "b.md", isFolder: false, modifiedAt: day(3), createdAt: day(7)),
+            FolderItemInfo(name: "old", isFolder: true, modifiedAt: day(0), createdAt: day(0)),
+            FolderItemInfo(name: "new", isFolder: true, modifiedAt: day(2), createdAt: day(2)),
+        ]
+        XCTAssertEqual(names(items, .modified), ["new", "old", "b.md", "a.md"])
+        XCTAssertEqual(names(items, .modified, reversed: true), ["old", "new", "a.md", "b.md"])
+        XCTAssertEqual(names(items, .created), ["new", "old", "a.md", "b.md"])
     }
 
-    func testKindSortIgnoresExtensionCase() {
-        XCTAssertEqual(sort(["b.png", "c.PNG", "a.PNG"], by: .kind), ["a.PNG", "b.png", "c.PNG"])
+    func testNeverOpenedFilesStayLastInBothOrders() {
+        let items = [
+            FolderItemInfo(name: "c.md", isFolder: false),
+            FolderItemInfo(name: "a.md", isFolder: false, openedAt: day(1)),
+            FolderItemInfo(name: "d.md", isFolder: false, openedAt: day(2)),
+            FolderItemInfo(name: "b.md", isFolder: false),
+        ]
+        XCTAssertEqual(names(items, .opened), ["d.md", "a.md", "b.md", "c.md"])
+        XCTAssertEqual(names(items, .opened, reversed: true), ["a.md", "d.md", "b.md", "c.md"])
     }
 
-    func testKindSortKeepsFoldersInNameOrder() {
-        XCTAssertEqual(sort(["b.app/", "a.zip/", "c/"], by: .kind), ["a.zip/", "b.app/", "c/"])
+    func testSizeSortKeepsFoldersInNameOrderAndBreaksTiesByName() {
+        let items = [
+            FolderItemInfo(name: "b", isFolder: true, size: 1),
+            FolderItemInfo(name: "a", isFolder: true, size: 9),
+            FolderItemInfo(name: "z.md", isFolder: false, size: 5),
+            FolderItemInfo(name: "y.md", isFolder: false, size: 5),
+            FolderItemInfo(name: "x.md", isFolder: false, size: 8),
+        ]
+        XCTAssertEqual(names(items, .size), ["a", "b", "x.md", "y.md", "z.md"])
+        XCTAssertEqual(names(items, .size, reversed: true), ["a", "b", "y.md", "z.md", "x.md"])
+    }
+
+    func testSelectingAnotherKeyResetsOrder() {
+        var sort = FolderSort(key: .name, isReversed: true)
+        sort.select(.name)
+        XCTAssertEqual(sort, FolderSort(key: .name, isReversed: true))
+        sort.select(.size)
+        XCTAssertEqual(sort, FolderSort(key: .size))
     }
 
     func testContentsSkipsHiddenFiles() throws {

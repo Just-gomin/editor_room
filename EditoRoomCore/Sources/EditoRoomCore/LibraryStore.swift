@@ -45,9 +45,14 @@ public final class LibraryStore {
         return recent.entries.first { $0.pathKey == key }
     }
 
+    /// 파일마다 마지막으로 연 시각(키는 `pathKey`)
+    public var openedDates: [String: Date] {
+        Dictionary(recent.entries.map { ($0.pathKey, $0.openedAt) }, uniquingKeysWith: max)
+    }
+
     /// 같은 파일이면 같은 키(심볼릭 링크와 /private 접두어를 풀어요).
     /// 앱 컨테이너 경로의 UUID는 다시 설치하거나 업데이트하면 바뀌어서 키에서 빼요.
-    static func pathKey(_ url: URL) -> String {
+    public static func pathKey(_ url: URL) -> String {
         normalizedKey(url.standardizedFileURL.resolvingSymlinksInPath().path)
     }
 

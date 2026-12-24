@@ -1,10 +1,47 @@
 import Foundation
 
-/// 폴더 화면의 정렬 기준
-public enum FolderSort: String, CaseIterable, Identifiable, Sendable {
-    case name, kind
+/// 폴더 화면의 정렬: 기준과 순서
+public struct FolderSort: Equatable, Sendable {
+    public enum Key: String, CaseIterable, Identifiable, Sendable {
+        case name, modified, created, opened, size
 
-    public var id: String { rawValue }
+        public var id: String { rawValue }
+    }
+
+    public private(set) var key: Key
+    /// 기본 순서(이름은 가나다순, 날짜는 최신순, 크기는 큰 것부터)를 뒤집어요.
+    public var isReversed: Bool
+
+    public init(key: Key = .name, isReversed: Bool = false) {
+        self.key = key
+        self.isReversed = isReversed
+    }
+
+    /// 기준을 바꾸면 그 기준의 기본 순서로 시작해요.
+    public mutating func select(_ key: Key) {
+        guard key != self.key else { return }
+        self = FolderSort(key: key)
+    }
+}
+
+/// 정렬에 쓰는 항목 정보
+public struct FolderItemInfo: Sendable {
+    public var name: String
+    public var isFolder: Bool
+    public var modifiedAt: Date?
+    public var createdAt: Date?
+    public var openedAt: Date?
+    public var size: Int64?
+
+    public init(name: String, isFolder: Bool, modifiedAt: Date? = nil, createdAt: Date? = nil,
+                openedAt: Date? = nil, size: Int64? = nil) {
+        self.name = name
+        self.isFolder = isFolder
+        self.modifiedAt = modifiedAt
+        self.createdAt = createdAt
+        self.openedAt = openedAt
+        self.size = size
+    }
 }
 
 public enum FolderListing {
@@ -12,29 +49,39 @@ public enum FolderListing {
     public static func contents(of folder: URL) throws -> [URL] {
         let urls = try FileManager.default.contentsOfDirectory(
             at: folder,
-            includingPropertiesForKeys: [.isDirectoryKey, .fileSizeKey, .contentModificationDateKey],
+            includingPropertiesForKeys: [.isDirectoryKey, .fileSizeKey, .contentModificationDateKey, .creationDateKey],
             options: [.skipsHiddenFiles]
         )
-        return sorted(urls, by: .name, name: \.lastPathComponent, isFolder: isDirectory)
+        return sorted(urls, by: FolderSort()) { FolderItemInfo(name: $0.lastPathComponent, isFolder: isDirectory($0)) }
     }
 
-    /// 폴더를 먼저 두고 정렬해요. 종류순은 문서, 코드, 사진, 영상 순서로 모으고, 같은 종류 안에서는 확장자와 이름순이에요.
-    public static func sorted<Item>(_ items: [Item], by sort: FolderSort,
-                                    name: (Item) -> String, isFolder: (Item) -> Bool) -> [Item] {
-        // 비교할 때마다 파일 정보를 읽지 않도록 키를 먼저 만들어요.
+    /// 폴더를 항상 먼저 두고, 폴더끼리·파일끼리 정렬해요.
+    /// 값이 없는 항목은 순서와 상관없이 뒤에 두고, 값이 같으면 이름순이에요. 폴더는 크기와 열어본 날짜를 쓰지 않아요.
+    public static func sorted<Item>(_ items: [Item], by sort: FolderSort, info: (Item) -> FolderItemInfo) -> [Item] {
+        // 비교할 때마다 정보를 만들지 않도록 키를 먼저 만들어요.
         let keyed = items.map { item in
-            let itemName = name(item), folder = isFolder(item)
-            let ext = (itemName as NSString).pathExtension.lowercased()
-            return (item: item, name: itemName, isFolder: folder,
-                    rank: sort == .kind && !folder ? FileKind.detect(fileName: itemName).sortRank : 0,
-                    ext: sort == .kind && !folder ? ext : "")
+            let info = info(item)
+            return (item: item, name: info.name, isFolder: info.isFolder, value: value(of: info, for: sort.key))
         }
         return keyed.sorted { lhs, rhs in
             if lhs.isFolder != rhs.isFolder { return lhs.isFolder }
-            if lhs.rank != rhs.rank { return lhs.rank < rhs.rank }
-            if lhs.ext != rhs.ext { return lhs.ext < rhs.ext }
-            return lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
+            if (lhs.value == nil) != (rhs.value == nil) { return lhs.value != nil }
+            if let left = lhs.value, let right = rhs.value, left != right {
+                return sort.isReversed ? left < right : left > right
+            }
+            let order = lhs.name.localizedStandardCompare(rhs.name)
+            return order == (sort.key == .name && sort.isReversed ? .orderedDescending : .orderedAscending)
         }.map(\.item)
+    }
+
+    private static func value(of info: FolderItemInfo, for key: FolderSort.Key) -> Double? {
+        switch key {
+        case .name: nil
+        case .modified: info.modifiedAt?.timeIntervalSinceReferenceDate
+        case .created: info.createdAt?.timeIntervalSinceReferenceDate
+        case .opened: info.isFolder ? nil : info.openedAt?.timeIntervalSinceReferenceDate
+        case .size: info.isFolder ? nil : info.size.map(Double.init)
+        }
     }
 
     public static func isDirectory(_ url: URL) -> Bool {

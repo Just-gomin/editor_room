@@ -51,14 +51,15 @@ public enum ScopedFile {
     public struct Attributes: Equatable, Sendable {
         public var size: Int64?
         public var modifiedAt: Date?
+        public var createdAt: Date?
         public var isDirectory: Bool
     }
 
     public static func attributes(of url: URL) -> Attributes {
         withAccess(url) {
-            let values = try? url.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey, .isDirectoryKey])
+            let values = try? url.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey, .creationDateKey, .isDirectoryKey])
             return Attributes(size: values?.fileSize.map(Int64.init), modifiedAt: values?.contentModificationDate,
-                              isDirectory: values?.isDirectory ?? false)
+                              createdAt: values?.creationDate, isDirectory: values?.isDirectory ?? false)
         }
     }
 }
