@@ -5,8 +5,10 @@ import UIKit
 
 /// 편집기에 명령을 보내요(서식 적용, 찾기, 실행 취소). 화면이 하나씩 만들어 SourceEditor에 넘겨요.
 @MainActor
-final class EditorController {
+final class EditorController: FindBarPresenting {
     fileprivate weak var textView: TextView?
+
+    var isFindBarVisible: Bool { textView?.findInteraction?.isFindNavigatorVisible ?? false }
 
     var selectedRange: NSRange { textView?.selectedRange ?? NSRange(location: 0, length: 0) }
 

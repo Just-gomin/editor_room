@@ -4,8 +4,11 @@ import WebKit
 
 /// 미리보기에 명령을 보내요(목차 이동, 글자 크기, 찾기).
 @MainActor
-final class WebPreviewController {
+final class WebPreviewController: FindBarPresenting {
     fileprivate weak var webView: WKWebView?
+    private var findsAfterLoading = false
+
+    var isFindBarVisible: Bool { webView?.findInteraction?.isFindNavigatorVisible ?? false }
 
     func scroll(toAnchor anchor: String) {
         let safe = anchor.filter { $0.isLetter || $0.isNumber || $0 == "-" }
@@ -16,10 +19,21 @@ final class WebPreviewController {
         webView?.evaluateJavaScript("document.documentElement.style.setProperty('--size','\(size)px')")
     }
 
+    /// 문서를 읽는 중에 띄우면 읽기가 끝날 때 찾기 막대가 사라져서, 다 읽은 다음에 띄워요.
     func find() {
         guard let webView else { return }
+        guard !webView.isLoading else {
+            findsAfterLoading = true
+            return
+        }
         webView.becomeFirstResponder()
         webView.findInteraction?.presentFindNavigator(showingReplace: false)
+    }
+
+    fileprivate func didFinishLoading() {
+        guard findsAfterLoading else { return }
+        findsAfterLoading = false
+        find()
     }
 }
 
@@ -33,6 +47,11 @@ struct WebPreview: UIViewRepresentable {
     /// 사용자 HTML은 브라우저처럼 그려요: 불투명한 흰 캔버스, 페이지가 `color-scheme`을 밝히면 그걸 따라요.
     /// 우리 CSS로 감싼 마크다운은 앱 배경 위에 투명하게 그려요.
     var rendersLikeBrowser = false
+    /// 시스템 찾기 막대가 화면 맨 아래를 덮고 있어요. 찾은 글자를 막대 위로 올려요.
+    var isFinding = false
+
+    /// 키보드 없이 떠 있는 찾기 막대가 화면 끝에서부터 덮는 높이(여백 포함)
+    private static let findBarHeight: CGFloat = 72
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -60,7 +79,14 @@ struct WebPreview: UIViewRepresentable {
 
     func updateUIView(_ view: WKWebView, context: Context) {
         controller?.webView = view
+        let covered = isFinding ? Self.findBarHeight : 0
+        if #available(iOS 26, *) {
+            if view.obscuredContentInsets.bottom != covered { view.obscuredContentInsets.bottom = covered }
+        } else if view.scrollView.contentInset.bottom != covered {
+            view.scrollView.contentInset.bottom = covered
+        }
         let coordinator = context.coordinator
+        coordinator.controller = controller
         coordinator.schemeHandler.allowedRoot = folder
         guard coordinator.loadedHTML != html else { return }
         coordinator.loadedHTML = html
@@ -71,6 +97,7 @@ struct WebPreview: UIViewRepresentable {
     @MainActor
     final class Coordinator: NSObject, WKNavigationDelegate {
         let schemeHandler = RoomSchemeHandler()
+        weak var controller: WebPreviewController?
         var loadedHTML: String?
         var hasLoaded = false
         var pendingScroll: CGPoint?
@@ -97,6 +124,7 @@ struct WebPreview: UIViewRepresentable {
                 let y = Int(offset.y)
                 webView.evaluateJavaScript("window.scrollTo(0, \(y))")
             }
+            controller?.didFinishLoading()
         }
     }
 }
