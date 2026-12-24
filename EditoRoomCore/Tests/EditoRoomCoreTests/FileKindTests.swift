@@ -10,6 +10,7 @@ final class FileKindTests: XCTestCase {
         XCTAssertEqual(FileKind.detect(fileName: "sunset.HEIC"), .image)
         XCTAssertEqual(FileKind.detect(fileName: "demo.mov"), .video)
         XCTAssertEqual(FileKind.detect(fileName: "notes.txt"), .text)
+        XCTAssertEqual(FileKind.detect(fileName: "guide.PDF"), .pdf)
         XCTAssertEqual(FileKind.detect(fileName: "Makefile"), .text)
         XCTAssertEqual(FileKind.detect(fileName: "archive.zip"), .unknown)
     }
@@ -26,6 +27,8 @@ final class FileKindTests: XCTestCase {
         XCTAssertEqual(FileKind.video.category, .media)
         XCTAssertTrue(FileKind.html.isText)
         XCTAssertFalse(FileKind.image.isText)
+        XCTAssertEqual(FileKind.pdf.category, .document)
+        XCTAssertFalse(FileKind.pdf.isText)
     }
 
     func testFenceNames() {

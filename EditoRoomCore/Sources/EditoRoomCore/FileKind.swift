@@ -70,6 +70,7 @@ public enum FileKind: Hashable, Codable, Sendable {
     case html
     case code(CodeLanguage)
     case text
+    case pdf
     case image
     case video
     case unknown
@@ -83,6 +84,7 @@ public enum FileKind: Hashable, Codable, Sendable {
         switch ext {
         case "md", "markdown", "mdown", "mkd": return .markdown
         case "html", "htm", "xhtml": return .html
+        case "pdf": return .pdf
         case _ where imageExtensions.contains(ext): return .image
         case _ where videoExtensions.contains(ext): return .video
         case _ where textExtensions.contains(ext): return .text
@@ -100,13 +102,13 @@ public enum FileKind: Hashable, Codable, Sendable {
     public var isText: Bool {
         switch self {
         case .markdown, .html, .code, .text: true
-        case .image, .video, .unknown: false
+        case .pdf, .image, .video, .unknown: false
         }
     }
 
     public var category: LibraryCategory {
         switch self {
-        case .markdown, .html, .text: .document
+        case .markdown, .html, .text, .pdf: .document
         case .code: .code
         case .image, .video: .media
         case .unknown: .other
@@ -119,10 +121,11 @@ public enum FileKind: Hashable, Codable, Sendable {
         case .markdown: 0
         case .html: 1
         case .text: 2
-        case .code: 3
-        case .image: 4
-        case .video: 5
-        case .unknown: 6
+        case .pdf: 3
+        case .code: 4
+        case .image: 5
+        case .video: 6
+        case .unknown: 7
         }
     }
 
@@ -144,6 +147,7 @@ public enum FileKind: Hashable, Codable, Sendable {
         switch self {
         case .markdown: return .tag
         case .html: return .attr
+        case .pdf: return .string
         case .image: return .primary
         case .video: return .keyword
         case .text, .unknown: return .muted

@@ -1,6 +1,6 @@
 # editoroom (편집실)
 
-마크다운·HTML·소스 코드를 보고 고치고, 사진·영상을 여는 iPhone·iPad 앱이에요. Swift와 SwiftUI로 만들어요. 처음 만든 Flutter 버전은 `flutter-prototype` 브랜치에 있어요.
+마크다운·HTML·소스 코드를 보고 고치고, PDF·사진·영상을 여는 iPhone·iPad 앱이에요. Swift와 SwiftUI로 만들어요. 처음 만든 Flutter 버전은 `flutter-prototype` 브랜치에 있어요.
 
 - 개발 계획서: [docs/PLAN.md](docs/PLAN.md)
 - 작업 규칙: [CLAUDE.md](CLAUDE.md)
