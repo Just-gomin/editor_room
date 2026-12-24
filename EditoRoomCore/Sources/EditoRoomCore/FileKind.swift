@@ -79,7 +79,7 @@ public enum FileKind: Hashable, Codable, Sendable {
     static let imageExtensions: Set<String> = ["png", "jpg", "jpeg", "heic", "heif", "gif", "webp", "tif", "tiff", "bmp"]
     static let videoExtensions: Set<String> = ["mp4", "mov", "m4v"]
     static let audioExtensions: Set<String> = ["m4a", "mp3", "wav", "aac", "aif", "aiff"]
-    static let textExtensions: Set<String> = ["txt", "text", "log", "csv", "tsv", "ini", "conf", "cfg", "env", "gitignore"]
+    static let textExtensions: Set<String> = ["txt", "text", "log", "csv", "tsv", "rtf", "ini", "conf", "cfg", "env", "gitignore"]
 
     public static func detect(fileName: String) -> FileKind {
         let ext = (fileName as NSString).pathExtension.lowercased()

@@ -10,6 +10,7 @@ final class FileKindTests: XCTestCase {
         XCTAssertEqual(FileKind.detect(fileName: "sunset.HEIC"), .image)
         XCTAssertEqual(FileKind.detect(fileName: "demo.mov"), .video)
         XCTAssertEqual(FileKind.detect(fileName: "notes.txt"), .text)
+        XCTAssertEqual(FileKind.detect(fileName: "letter.rtf"), .text)
         XCTAssertEqual(FileKind.detect(fileName: "guide.PDF"), .pdf)
         XCTAssertEqual(FileKind.detect(fileName: "Makefile"), .text)
         for name in ["memo.m4a", "song.MP3", "a.wav", "a.aac", "a.aif", "a.aiff"] {

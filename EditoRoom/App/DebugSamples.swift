@@ -9,7 +9,10 @@ enum DebugSamples {
     static func install() -> URL? {
         guard let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return nil }
         let folder = documents.appendingPathComponent("Samples", isDirectory: true)
-        defer { installVideo(in: folder) }
+        defer {
+            installVideo(in: folder)
+            installFormats(in: folder)
+        }
         guard !FileManager.default.fileExists(atPath: folder.path) else { return folder }
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let files: [String: String] = [
@@ -95,6 +98,40 @@ enum DebugSamples {
             try? image.pngData()?.write(to: folder.appendingPathComponent(name))
         }
         return folder
+    }
+
+    /// csv·rtf·pdf·wav 확인용 샘플. 이미 있으면 건너뛰어요.
+    private static func installFormats(in folder: URL) {
+        let page = CGRect(x: 0, y: 0, width: 595, height: 842)
+        let samples: [(String, () -> Data)] = [
+            ("members.csv", { Data("이름,역할,메모\n민,디자인,\"쉼표, 있는 칸\"\n준,개발,\"두 줄\n메모\"\n".utf8) }),
+            ("letter.rtf", { Data(#"{\rtf1\ansi{\fonttbl\f0 Helvetica;}\f0\fs36\b Hello\b0\par\fs24 This is \i rich\i0  text.\par}"#.utf8) }),
+            ("guide.pdf", {
+                UIGraphicsPDFRenderer(bounds: page).pdfData { context in
+                    for number in 1...3 {
+                        context.beginPage()
+                        ("안내서 \(number)쪽" as NSString).draw(at: CGPoint(x: 48, y: 48))
+                    }
+                }
+            }),
+            ("tone.wav", { toneWAV(seconds: 10) }),
+        ]
+        for (name, make) in samples {
+            let url = folder.appendingPathComponent(name)
+            if !FileManager.default.fileExists(atPath: url.path) { try? make().write(to: url) }
+        }
+    }
+
+    /// 8kHz 16비트 모노 440Hz 소리
+    private static func toneWAV(seconds: Int) -> Data {
+        let rate = 8000, size = rate * seconds * 2
+        var data = Data()
+        func append<T: FixedWidthInteger>(_ value: T) { withUnsafeBytes(of: value.littleEndian) { data.append(contentsOf: $0) } }
+        data.append(contentsOf: "RIFF".utf8); append(UInt32(36 + size)); data.append(contentsOf: "WAVEfmt ".utf8)
+        append(UInt32(16)); append(UInt16(1)); append(UInt16(1)); append(UInt32(rate)); append(UInt32(rate * 2)); append(UInt16(2)); append(UInt16(16))
+        data.append(contentsOf: "data".utf8); append(UInt32(size))
+        for index in 0..<(rate * seconds) { append(Int16(sin(Double(index) * 2 * .pi * 440 / Double(rate)) * 6000)) }
+        return data
     }
 
     /// 영상 보기 확인용 6초짜리 H.264·AAC 영상. 이미 있으면 건너뛰어요.

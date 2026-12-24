@@ -33,6 +33,22 @@
         }
       }
     },
+    "%lld번째 줄 근처를 소스에서 확인해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check near line %lld in Source."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld번째 줄 근처를 소스에서 확인해 주세요."
+          }
+        }
+      }
+    },
     "%lld줄": {
       "localizations": {
         "en": {
@@ -89,6 +105,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "editoroom Pro"
+          }
+        }
+      }
+    },
+    "json 형식이 맞지 않아요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This JSON isn't valid"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "json 형식이 맞지 않아요"
+          }
+        }
+      }
+    },
+    "json이 너무 커요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This JSON is too large"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "json이 너무 커요"
           }
         }
       }
@@ -589,6 +637,38 @@
         }
       }
     },
+    "모두 접기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapse All"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모두 접기"
+          }
+        }
+      }
+    },
+    "모두 펼치기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expand All"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모두 펼치기"
+          }
+        }
+      }
+    },
     "목록": {
       "localizations": {
         "en": {
@@ -941,6 +1021,22 @@
         }
       }
     },
+    "빈 표예요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This table is empty"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "빈 표예요"
+          }
+        }
+      }
+    },
     "사용 중": {
       "localizations": {
         "en": {
@@ -1049,6 +1145,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "소스"
+          }
+        }
+      }
+    },
+    "소스에서 볼 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can view it in Source."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "소스에서 볼 수 있어요."
           }
         }
       }
@@ -1525,6 +1637,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "전체"
+          }
+        }
+      }
+    },
+    "접힘": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapsed"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "접힘"
           }
         }
       }
@@ -2025,6 +2153,22 @@
         }
       }
     },
+    "펼침": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expanded"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "펼침"
+          }
+        }
+      }
+    },
     "폴더": {
       "localizations": {
         "en": {
@@ -2069,6 +2213,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "폴더를 읽을 수 없어요"
+          }
+        }
+      }
+    },
+    "표가 커서 앞부분만 보여요. 전체 내용은 소스에서 볼 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This table is large, so only the first part is shown. See Source for everything."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "표가 커서 앞부분만 보여요. 전체 내용은 소스에서 볼 수 있어요."
           }
         }
       }
