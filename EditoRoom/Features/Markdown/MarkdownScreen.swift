@@ -28,6 +28,8 @@ private struct MarkdownContent: View {
     @State private var showsTextSize = false
     @State private var editor = EditorController()
     @State private var preview = WebPreviewController()
+    /// 시스템 찾기 막대가 떠 있는 동안에는 아래 막대를 숨겨요.
+    @State private var isFinding = false
 
     private var isFavorite: Bool { library.recent.entry(file.id)?.isFavorite ?? false }
 
@@ -42,12 +44,15 @@ private struct MarkdownContent: View {
                                                   lineHeight: RoomTextStyle.docBody.lineHeight - 2, relativeTo: .body),
                              controller: editor)
                     .safeAreaInset(edge: .bottom) {
-                        FormatBar(model: model, editor: editor)
-                            .padding(.horizontal, RoomSpace.space3)
-                            .padding(.bottom, RoomSpace.space2)
+                        if !isFinding {
+                            FormatBar(model: model, editor: editor)
+                                .padding(.horizontal, RoomSpace.space3)
+                                .padding(.bottom, RoomSpace.space2)
+                        }
                     }
             }
         }
+        .tracksFindBar(of: [preview, editor], isFinding: $isFinding)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
@@ -113,32 +118,40 @@ private struct MarkdownContent: View {
         Group {
             if let rendered {
                 WebPreview(html: DocumentStyle.page(body: rendered.html, fontSize: settings.documentFontSize),
-                           folder: file.folder ?? file.url.deletingLastPathComponent(), controller: preview)
+                           folder: file.folder ?? file.url.deletingLastPathComponent(), controller: preview,
+                           isFinding: isFinding)
+                    .ignoresSafeArea(edges: .bottom)
             } else {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
         .safeAreaInset(edge: .bottom) {
-            HStack(spacing: 0) {
-                BarButton(systemName: "list.bullet.indent", label: "목차") { showsOutline = true }
-                    .disabled(rendered?.headings.isEmpty ?? true)
-                BarButton(systemName: "magnifyingglass", label: "찾기") { find() }
-                BarButton(systemName: "textformat.size", label: "글자 크기") { showsTextSize = true }
-                    .popover(isPresented: $showsTextSize) {
-                        TextSizePicker(size: Bindable(settings).documentFontSize)
-                            .presentationCompactAdaptation(.popover)
-                    }
-                BarButton(systemName: isFavorite ? "star.fill" : "star", label: "즐겨찾기", isOn: isFavorite) {
-                    library.toggleFavorite(file.id)
-                }
-                ShareLink(item: file.url) {
-                    BarButtonLabel(systemName: "square.and.arrow.up", label: "공유")
-                }
-                .buttonStyle(.plain)
-            }
-            .padding(.horizontal, RoomSpace.space2)
-            .roomBar(edge: .bottom)
+            if !isFinding { viewerBar }
         }
+        // 아래 막대는 키보드를 따라 올라오지 않아요. 찾은 글자가 가려지지 않게 하는 일은 웹뷰가 해요.
+        .ignoresSafeArea(.keyboard, edges: .bottom)
+    }
+
+    private var viewerBar: some View {
+        HStack(spacing: 0) {
+            BarButton(systemName: "list.bullet.indent", label: "목차") { showsOutline = true }
+                .disabled(rendered?.headings.isEmpty ?? true)
+            BarButton(systemName: "magnifyingglass", label: "찾기") { find() }
+            BarButton(systemName: "textformat.size", label: "글자 크기") { showsTextSize = true }
+                .popover(isPresented: $showsTextSize) {
+                    TextSizePicker(size: Bindable(settings).documentFontSize)
+                        .presentationCompactAdaptation(.popover)
+                }
+            BarButton(systemName: isFavorite ? "star.fill" : "star", label: "즐겨찾기", isOn: isFavorite) {
+                library.toggleFavorite(file.id)
+            }
+            ShareLink(item: file.url) {
+                BarButtonLabel(systemName: "square.and.arrow.up", label: "공유")
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.horizontal, RoomSpace.space2)
+        .roomBar(edge: .bottom)
     }
 
     private func find() {

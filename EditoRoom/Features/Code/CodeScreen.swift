@@ -27,6 +27,7 @@ private struct CodeContent: View {
     @State private var copied = false
     @State private var editor = EditorController()
     @State private var showsPreview = true
+    @State private var isFinding = false
 
     private var currentLanguage: CodeLanguage { language ?? model.kind.language ?? .plain }
     private var preview: DataPreview? { DataPreview(fileName: file.name) }
@@ -48,8 +49,10 @@ private struct CodeContent: View {
                 }
                 .environment(\.colorScheme, editorScheme)
             }
-            footer
+            // 찾는 동안에는 시스템 찾기 막대에 자리를 비켜 줘요.
+            if !isFinding { footer }
         }
+        .tracksFindBar(of: [editor], isFinding: $isFinding)
         .overlay(alignment: .bottom) {
             if copied {
                 Text("복사했어요")
